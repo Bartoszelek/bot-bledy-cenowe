@@ -1,5 +1,6 @@
 {
 "widziane": [
+"www.hotukdeals.com:5055300",
 "www.hotukdeals.com:5055432",
 "www.hotukdeals.com:5055446",
 "www.hotukdeals.com:5055447",
@@ -37,6 +38,9 @@
 "www.hotukdeals.com:5055487",
 "www.hotukdeals.com:5055488",
 "www.hotukdeals.com:5055489",
+"www.hotukdeals.com:5055490",
+"www.hotukdeals.com:5055491",
+"www.hotukdeals.com:5055492",
 "www.mydealz.de:2841117",
 "www.mydealz.de:2888344",
 "www.mydealz.de:2888389",
@@ -68,6 +72,8 @@
 "www.mydealz.de:2888436",
 "www.mydealz.de:2888437",
 "www.mydealz.de:2888439",
+"www.mydealz.de:2888440",
+"www.mydealz.de:2888441",
 "www.pepper.pl:1407922",
 "www.pepper.pl:1407931",
 "www.pepper.pl:1407938",
@@ -110,8 +116,16 @@
 "www.pepper.pl:1407979",
 "www.pepper.pl:1407980",
 "www.pepper.pl:1407981",
-"www.pepper.pl:1407982"
+"www.pepper.pl:1407982",
+"www.pepper.pl:1407984",
+"www.pepper.pl:1407985"
 ],
-"ostatni_bieg": 1796305121,
-"powitano": 1
+"ostatni_bieg": 1796305485,
+"powitano": 1,
+"ukryte_slowa": [],
+"ukryte_id": [],
+"przyciski": {},
+"tg_offset": 106836845,
+"zloto_alerty": {},
+"zloto_podsum": "2026-12-03"
 }
