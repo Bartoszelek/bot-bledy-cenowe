@@ -51,7 +51,7 @@ def sklep_mennica_polska():
 
 def sklep_tavex():
     out = {}
-    for path in ["/zloto/sztabki-zlota/", "/zloto/zlote-monety/"]:
+    for path in ["/zloto/"] + [f"/zloto/page/{n}/" for n in range(2, 7)]:
         try:
             out.update(produkty(get("https://tavex.pl" + path), "https://tavex.pl"))
         except Exception as e:
