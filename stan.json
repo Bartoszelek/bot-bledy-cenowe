@@ -103,6 +103,8 @@
 "www.mydealz.de:2888458",
 "www.mydealz.de:2888459",
 "www.mydealz.de:2888460",
+"www.mydealz.de:2888461",
+"www.mydealz.de:2888462",
 "www.pepper.pl:1407922",
 "www.pepper.pl:1407931",
 "www.pepper.pl:1407938",
@@ -161,7 +163,7 @@
 "www.pepper.pl:1408001",
 "www.pepper.pl:1408003"
 ],
-"ostatni_bieg": 1796306626,
+"ostatni_bieg": 1796306701,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -172,8 +174,8 @@
 "raport_rynku": "2026-12-03 6",
 "rynek": {
 "2026-12-03": {
-"au_g": 495.68211661659944,
-"ag_oz": 188.6399515,
+"au_g": 495.5015339402254,
+"ag_oz": 188.3365284996,
 "usd": 4.1002
 },
 "2026-11-20": {
