@@ -219,12 +219,9 @@ def zloto(stan, cid, pepper_zloto):
     if slot is not None and stan.get("zloto_podsum") != f"{dzis} {slot}" and oferty:
         stan["zloto_podsum"] = f"{dzis} {slot}"
         top = [o for o in sorted(oferty, key=lambda o: o["marza"]) if not ukryte(stan, o["nazwa"], o["url"])][: zc.get("top", 5)]
-        linie = [f"📊 Złoto 1–20 g, top {len(top)} najniższych marż
-spot {spot:.2f} zł/g ({time.strftime('%H:%M', pl)})"]
+        linie = [f"📊 Złoto 1–20 g, top {len(top)} najniższych marż\nspot {spot:.2f} zł/g ({time.strftime('%H:%M', pl)})"]
         for n, o in enumerate(top, 1):
-            linie.append(f"{n}. {o['marza']:.1f}% · {o['nazwa'][:60]}
-   {o['cena']:.0f} zł ({o['cena']/o['g']:.0f} zł/g) · {o['sklep']}
-   {o['url']}")
+            linie.append(f"{n}. {o['marza']:.1f}% · {o['nazwa'][:60]}\n   {o['cena']:.0f} zł ({o['cena']/o['g']:.0f} zł/g) · {o['sklep']}\n   {o['url']}")
         if cid:
             try: tg("sendMessage", chat_id=cid, text="\n".join(linie), disable_web_page_preview="true")
             except Exception as e: print("telegram:", e, file=sys.stderr)
