@@ -103,5 +103,13 @@
       18
     ],
     "top": 5
+  },
+  "bledy_cenowe_wlaczone": false,
+  "raport_rynku": {
+    "wlaczony": true,
+    "godziny": [
+      6,
+      21
+    ]
   }
 }

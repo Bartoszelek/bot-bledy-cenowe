@@ -99,7 +99,7 @@ def tg(method, **params):
 def chat_id(stan):
     cid = os.environ.get("TELEGRAM_CHAT_ID") or str(CFG.get("telegram_chat_id") or "") or stan.get("chat_id")
     if cid and not stan.get("powitano"):
-        tg("sendMessage", chat_id=cid, text="✅ Bot błędów cenowych połączony. Od teraz tu będą powiadomienia.")
+        tg("sendMessage", chat_id=cid, text="✅ Bot złota połączony. Od teraz tu będą powiadomienia.")
         stan["powitano"] = 1
     return cid
 
@@ -227,6 +227,21 @@ def zloto(stan, cid, pepper_zloto):
             except Exception as e: print("telegram:", e, file=sys.stderr)
         print("\n".join(linie))
 
+def raport_rynku(stan, cid):
+    rc = CFG.get("raport_rynku", {})
+    if not rc.get("wlaczony", True): return
+    pl = time.gmtime(time.time() + 3600)
+    dzis = time.strftime("%Y-%m-%d", pl)
+    slot = max([g for g in sorted(rc.get("godziny", [6, 21])) if pl.tm_hour >= g], default=None)
+    if slot is None or stan.get("raport_rynku") == f"{dzis} {slot}": return
+    stan["raport_rynku"] = f"{dzis} {slot}"
+    import rynek
+    tekst = rynek.raport(stan)
+    print(tekst)
+    if cid:
+        try: tg("sendMessage", chat_id=cid, text=tekst, parse_mode="HTML")
+        except Exception as e: print("telegram:", e, file=sys.stderr)
+
 ZLOTO_RX = re.compile(r"(sztab|monet|krugerrand|maple|filharmonik|britannia|kangur|bizon|buffalo|eagle).{0,40}(zło|zlot|gold)|(zło|zlot|gold).{0,40}(sztab|monet|bar\b|coin|krugerrand)", re.I)
 
 def main():
@@ -262,6 +277,8 @@ def main():
                 w = waga(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
                 if w and 0.9 <= w <= 21 and c > 0:
                     pepper_zloto.append({"sklep": zr["nazwa"], "url": url, "nazwa": tytul, "g": w, "cena": c})
+            if not CFG.get("bledy_cenowe_wlaczone", True):
+                continue
             ok, rabat, c, s, powod = ocen_kodem(t, zr["kurs_pln"])
             if ok and not ukryte(stan, tytul, url):
                 kandydaci.append({"t": t, "zr": zr, "rabat": rabat, "cena_pln": c, "stara_pln": s, "powod": powod, "url": url})
@@ -289,6 +306,10 @@ def main():
         zloto(stan, cid, pepper_zloto)
     except Exception as e:
         print("złoto: błąd", e, file=sys.stderr)
+    try:
+        raport_rynku(stan, cid)
+    except Exception as e:
+        print("raport rynku: błąd", e, file=sys.stderr)
     stan["widziane"] = sorted(widziane)[-6000:]
     stan["ostatni_bieg"] = int(time.time())
     json.dump(stan, open(STAN, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
