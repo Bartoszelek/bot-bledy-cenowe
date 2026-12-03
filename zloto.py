@@ -107,7 +107,38 @@ def sklep_olx():
             out[a["url"]] = (f"{t} [{firma}]", w, float(c))
     return out
 
-SKLEPY = {"Mennica Skarbowa": sklep_mennica_skarbowa, "Mennica Polska": sklep_mennica_polska, "Tavex": sklep_tavex, "Mennica Kapitałowa": sklep_mennica_kapitalowa, "OLX (firmy)": sklep_olx}
+def sklep_allegro():
+    """Allegro przez oficjalne API (client_credentials). Tylko firmy z odznaką Super Sprzedawcy."""
+    import base64, os
+    cid, sec = os.environ.get("ALLEGRO_CLIENT_ID"), os.environ.get("ALLEGRO_CLIENT_SECRET")
+    if not cid or not sec:
+        return {}
+    req = urllib.request.Request("https://allegro.pl/auth/oauth/token?grant_type=client_credentials", method="POST",
+                                 headers={"Authorization": "Basic " + base64.b64encode(f"{cid}:{sec}".encode()).decode()})
+    tok = json.loads(urllib.request.urlopen(req, timeout=30).read())["access_token"]
+    out = {}
+    for fraza in ["sztabka złota", "złota moneta", "krugerrand", "złota moneta uncja"]:
+        u = "https://api.allegro.pl/offers/listing?limit=60&phrase=" + urllib.request.quote(fraza)
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": f"Bearer {tok}",
+                                       "Accept": "application/vnd.allegro.public.v1+json"}), timeout=30)
+            d = json.loads(r.read())
+        except Exception as e:
+            print("Allegro:", fraza, e); continue
+        for o in d.get("items", {}).get("promoted", []) + d.get("items", {}).get("regular", []):
+            t = o.get("name") or ""
+            sel = o.get("seller") or {}
+            if not (sel.get("company") and sel.get("superSeller")): continue
+            if not re.search(r"zło|zlot|gold|krugerrand", t, re.I): continue
+            if re.search(r"srebr|pozłac|złocon|platerow|biżuter|bizuter|pierścion|łańcusz|kolczyk|replik|kopia|medal|kolorowan", t, re.I): continue
+            w = waga(t)
+            try: c = float(o["sellingMode"]["price"]["amount"])
+            except Exception: continue
+            if not w or w < 0.9 or w > 21: continue
+            out[f"https://allegro.pl/oferta/{o['id']}"] = (t, w, c)
+    return out
+
+SKLEPY = {"Mennica Skarbowa": sklep_mennica_skarbowa, "Mennica Polska": sklep_mennica_polska, "Tavex": sklep_tavex, "Mennica Kapitałowa": sklep_mennica_kapitalowa, "OLX (firmy)": sklep_olx, "Allegro (Super Sprzedawcy)": sklep_allegro}
 
 def oferty():
     wszystkie = []
