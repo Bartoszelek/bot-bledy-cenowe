@@ -1,0 +1,97 @@
+{
+  "min_rabat_proc": 75,
+  "min_stara_cena_pln": 100,
+  "max_stron": 3,
+  "max_powiadomien": 8,
+  "min_pewnosc_modelu": 6,
+  "model": "claude-opus-5-5",
+  "zrodla": [
+    {
+      "nazwa": "Pepper.pl",
+      "host": "www.pepper.pl",
+      "sciezka": "/nowe",
+      "waluta": "zł",
+      "kurs_pln": 1.0
+    },
+    {
+      "nazwa": "mydealz.de",
+      "host": "www.mydealz.de",
+      "sciezka": "/neu",
+      "waluta": "€",
+      "kurs_pln": 4.3
+    },
+    {
+      "nazwa": "hotukdeals.com",
+      "host": "www.hotukdeals.com",
+      "sciezka": "/new",
+      "waluta": "£",
+      "kurs_pln": 5.1
+    }
+  ],
+  "slowa_blad_cenowy": [
+    "b[łl][ąa]d cenow",
+    "b[łl][ęe]d(em|u)? cenow",
+    "price ?error",
+    "preisfehler",
+    "pricing error",
+    "pomy[łl]k",
+    "glitch",
+    "mistake",
+    "fehlpreis",
+    "z[łl]a cena"
+  ],
+  "wyklucz_slowa": [
+    "damsk",
+    "dla kobiet",
+    "dla pa[ńn]",
+    "sukien",
+    "biustonosz",
+    "sp[óo]dnic",
+    "bluzk",
+    "stanik",
+    "womens?\\b",
+    "women'?s",
+    "ladies",
+    "damen",
+    "frauen",
+    "\\bdress"
+  ],
+  "darmowe_cyfrowe": [
+    "epic games",
+    "\\bsteam\\b",
+    "\\bgog\\b",
+    "prime gaming",
+    "za darmo",
+    "darmow",
+    "gratis",
+    "kostenlos",
+    "\\bfree\\b",
+    "Gaming",
+    "Gry"
+  ],
+  "smart_home_slowa": [
+    "zigbee",
+    "home assistant",
+    "matter",
+    "\\bthread\\b",
+    "shelly",
+    "sonoff",
+    "aqara",
+    "tuya",
+    "philips hue",
+    "\\bhue\\b",
+    "smart",
+    "inteligentn",
+    "tapo",
+    "switchbot",
+    "nous",
+    "govee",
+    "yeelight",
+    "żarówk",
+    "zarowk",
+    "czujnik",
+    "gniazdk",
+    "termostat",
+    "głowic"
+  ]
+}
