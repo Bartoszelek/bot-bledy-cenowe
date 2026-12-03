@@ -243,7 +243,7 @@ def raport_rynku(stan, cid):
         try: tg("sendMessage", chat_id=cid, text=tekst, parse_mode="HTML")
         except Exception as e: print("telegram:", e, file=sys.stderr)
 
-ZLOTO_RX = re.compile(r"(sztab|monet|krugerrand|maple|filharmonik|britannia|kangur|bizon|buffalo|eagle).{0,40}(zło|zlot|gold)|(zło|zlot|gold).{0,40}(sztab|monet|bar\b|coin|krugerrand)", re.I)
+ZLOTO_RX = re.compile(r"(sztab|monet|krugerrand|maple ?leaf|filharmonik|philharmoniker|britannia|kangur|kangaroo|bizon|buffalo|eagle|sovereign|barren|münze|muenze|unze|ounce|\boz\b).{0,40}(zło|zlot|gold)|(zło|zlot|gold).{0,40}(sztab|monet|bar\b|bars\b|barren|coin|münze|muenze|unze|ounce|\boz\b|\d+ ?g\b|krugerrand|sovereign)|goldbarren|goldmünze|krugerrand", re.I)
 
 def main():
     stan = json.load(open(STAN, encoding="utf-8")) if os.path.exists(STAN) else {}
@@ -251,7 +251,7 @@ def main():
     cid = chat_id(stan) if os.environ.get("TELEGRAM_TOKEN") else None
     if cid:
         odbierz_odpowiedzi(stan, cid)
-    kandydaci, pepper_zloto = [], []
+    kandydaci, pepper_zloto, zloto_promo = [], [], []
     for zr in CFG["zrodla"]:
         nowe = []
         pierwszy_zr = not any(w.startswith(zr["host"] + ":") for w in widziane)
@@ -278,6 +278,9 @@ def main():
                 w = waga(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
                 if w and 0.9 <= w <= 21 and c > 0:
                     pepper_zloto.append({"sklep": zr["nazwa"], "url": url, "nazwa": tytul, "g": w, "cena": c})
+                # każda promocja na złoto z portali: powiadomienie (z marżą, jeśli da się policzyć)
+                if not ukryte(stan, tytul, url):
+                    zloto_promo.append({"t": t, "zr": zr, "url": url, "g": w, "cena_pln": c})
             if not CFG.get("bledy_cenowe_wlaczone", True):
                 continue
             ok, rabat, c, s, powod = ocen_kodem(t, zr["kurs_pln"])
@@ -303,6 +306,25 @@ def main():
             linie.append(f"🤖 Ocena: {ocena[0]}/10, {ocena[1]}")
         linie.append(k["url"])
         wyslij(stan, cid, "\n".join(linie), k["url"], t.get("title", ""))
+    spot_g = None
+    for z in zloto_promo:
+        t, zr = z["t"], z["zr"]
+        if spot_g is None:
+            try:
+                import zloto as Z; spot_g = Z.spot_pln_g()[0]
+            except Exception: spot_g = 0
+        cena = float(t.get("price") or 0); stara = float(t.get("nextBestPrice") or 0)
+        sklep = (t.get("merchant") or {}).get("merchantName") or t.get("linkHost") or "?"
+        linie = [f"🥇 Promocja na złoto ({zr['nazwa']})", t.get("title", ""),
+                 f"💰 {cena:.2f} {zr['waluta']}" + (f" (≈{z['cena_pln']:.0f} zł)" if zr["kurs_pln"] != 1 else "") + (f" zamiast {stara:.2f} {zr['waluta']}" if stara else "")]
+        if z["g"] and spot_g and z["cena_pln"]:
+            m = 100 * (z["cena_pln"] / (z["g"] * spot_g) - 1)
+            linie.append(f"📈 marża ok. {m:.1f}% ponad spot ({z['g']:g} g, spot {spot_g:.2f} zł/g)")
+        linie.append(f"🏬 {sklep} · 🌡 {round(t.get('temperature') or 0)}°")
+        if zr["kurs_pln"] != 1:
+            linie.append("Uwaga: zagranica, sprawdź wysyłkę do PL i ewentualne cło/VAT.")
+        linie.append(z["url"])
+        wyslij(stan, cid, "\n".join(linie), z["url"], t.get("title", ""))
     try:
         zloto(stan, cid, pepper_zloto)
     except Exception as e:
