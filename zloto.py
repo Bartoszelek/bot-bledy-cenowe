@@ -50,15 +50,42 @@ def sklep_mennica_polska():
     return out
 
 def sklep_tavex():
+    """Tavex podaje cenę sprzedaży i skupu (odkupu) w data-pricelist."""
     out = {}
-    for path in ["/zloto/"] + [f"/zloto/page/{n}/" for n in range(2, 7)]:
+    for path in ["/zloto/"] + [f"/zloto/page/{n}/" for n in range(2, 5)]:
         try:
-            out.update(produkty(get("https://tavex.pl" + path), "https://tavex.pl"))
+            h = get("https://tavex.pl" + path)
         except Exception as e:
-            print("Tavex:", e)
+            print("Tavex:", path, e); break
+        for m in re.finditer(r"data-type=\"sell\"[^>]*data-pricelist='([^']+)'", h):
+            przed = h[max(0, m.start() - 4000): m.start()]
+            if "product__price--single" not in przed[-600:]:
+                continue
+            linki = re.findall(r'href="(https://tavex\.pl/[^"#?]+/)"', przed)
+            tytuly = re.findall(r"<h3[^>]*>(.*?)</h3>", przed, re.S)
+            if not linki or not tytuly: continue
+            nazwa = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", tytuly[-1]))).strip()
+            if re.search(r"srebr|platyn|pallad|zestaw", nazwa, re.I): continue
+            w = waga(nazwa)
+            if not w or w < 0.9 or w > 21: continue
+            try:
+                pl = json.loads(H.unescape(m.group(1)))
+                c = float(pl["sell"][0]["price"]); odk = float(pl["buy"][0]["price"])
+            except Exception:
+                continue
+            out[linki[-1]] = (nazwa, w, c, odk)
     return out
 
-SKLEPY = {"Mennica Skarbowa": sklep_mennica_skarbowa, "Mennica Polska": sklep_mennica_polska, "Tavex": sklep_tavex}
+def sklep_mennica_kapitalowa():
+    out = {}
+    for q in ["sztabka+zlota", "moneta+zlota"]:
+        try:
+            out.update(produkty(get(f"https://mennicakapitalowa.pl/search.php?text={q}"), "https://mennicakapitalowa.pl"))
+        except Exception as e:
+            print("Mennica Kapitałowa:", e)
+    return out
+
+SKLEPY = {"Mennica Skarbowa": sklep_mennica_skarbowa, "Mennica Polska": sklep_mennica_polska, "Tavex": sklep_tavex, "Mennica Kapitałowa": sklep_mennica_kapitalowa}
 
 def oferty():
     wszystkie = []
@@ -68,8 +95,9 @@ def oferty():
         except Exception as e:
             print(nazwa, "błąd", e); p = {}
         print(f"{nazwa}: produktów złota 1–20 g: {len(p)}")
-        for url, (t, w, c) in p.items():
-            wszystkie.append({"sklep": nazwa, "url": url, "nazwa": t, "g": w, "cena": c})
+        for url, v in p.items():
+            t, w, c = v[:3]
+            wszystkie.append({"sklep": nazwa, "url": url, "nazwa": t, "g": w, "cena": c, "odkup": v[3] if len(v) > 3 else None})
     return wszystkie
 
 def koszyk(g):

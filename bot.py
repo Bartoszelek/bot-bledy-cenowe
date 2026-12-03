@@ -189,6 +189,35 @@ def wyslij(stan, cid, tekst, klucz_id, tytul):
         print("telegram: błąd", e, file=sys.stderr)
 
 # ---------- Złoto ----------
+def odkup_txt(o, wc=""):
+    if not o.get("odkup"): return ""
+    return f"🔁 odkup {o['odkup']:.0f} zł · koszt kupna i sprzedaży {100*(1-o['odkup']/o['cena']):.1f}%\n{wc}"
+
+def alert_spadku(stan, cid, spot):
+    """Alert przy dużym spadku ceny złota: dzień do dnia i tydzień."""
+    sc = CFG.get("spadek_alert", {})
+    if not sc.get("wlaczony", True): return
+    import rynek
+    hist = stan.setdefault("rynek", {})
+    try: rynek.uzupelnij_historie(hist)
+    except Exception as e: print("spadek: historia", e); return
+    dzis = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 3600))
+    dni = [d for d in sorted(hist) if d < dzis and hist[d].get("au_g")]
+    if len(dni) < 6: return
+    wczoraj, tydz = hist[dni[-1]]["au_g"], hist[dni[-5]]["au_g"]
+    dz, tg_ = 100 * (spot / wczoraj - 1), 100 * (spot / tydz - 1)
+    print(f"Złoto: zmiana dzień {dz:+.2f}%, tydzień {tg_:+.2f}%")
+    wyslane = stan.setdefault("spadek_wyslane", {})
+    for typ, zm, prog, opis in (("dzien", dz, sc.get("dzien_proc", 3.0), "od wczorajszego zamknięcia"),
+                                ("tydzien", tg_, sc.get("tydzien_proc", 5.0), "w ciągu tygodnia (5 sesji)")):
+        if zm <= -prog and wyslane.get(typ) != dzis:
+            wyslane[typ] = dzis
+            tekst = f"📉 Złoto spada: {zm:.1f}% {opis}\nTeraz {spot:.2f} zł/g ({spot*31.1035:,.0f} zł/oz). Może to dobry moment na zakup.".replace(",", " ")
+            print(tekst)
+            if cid:
+                try: tg("sendMessage", chat_id=cid, text=tekst)
+                except Exception as e: print("telegram:", e, file=sys.stderr)
+
 def zloto(stan, cid, pepper_zloto):
     zc = CFG.get("zloto", {})
     if not zc.get("wlaczone", True): return
@@ -196,6 +225,8 @@ def zloto(stan, cid, pepper_zloto):
     spot, zrodlo = Z.spot_pln_g()
     prog = zc.get("max_marza_proc", 2.0)
     print(f"Złoto: {spot:.2f} zł/g ({zrodlo}), próg marży {prog}%")
+    try: alert_spadku(stan, cid, spot)
+    except Exception as e: print("spadek: błąd", e, file=sys.stderr)
     oferty = Z.oferty() + pepper_zloto
     for o in oferty:
         o["marza"] = 100 * (o["cena"] / (o["g"] * spot) - 1)
@@ -209,7 +240,7 @@ def zloto(stan, cid, pepper_zloto):
         alerty[o["url"]] = {"cena": o["cena"], "t": teraz}
         tekst = (f"🚨🥇 BŁĄD CENOWY ZŁOTO: marża {o['marza']:.1f}% ponad spot\n{o['nazwa']}\n"
                  f"💰 {o['cena']:.2f} zł · {o['g']:g} g · {o['cena']/o['g']:.2f} zł/g\n"
-                 f"📈 spot {spot:.2f} zł/g · 🏬 {o['sklep']}\n{o['url']}")
+                 f"📈 spot {spot:.2f} zł/g · 🏬 {o['sklep']}\n" + odkup_txt(o) + f"{o['url']}")
         wyslij(stan, cid, tekst, o["url"], o["nazwa"])
     # zestawienie top 5 najniższych marż, 2 razy dziennie (godziny czasu polskiego z config.json)
     pl = time.gmtime(teraz + 3600)
@@ -221,7 +252,7 @@ def zloto(stan, cid, pepper_zloto):
         top = [o for o in sorted(oferty, key=lambda o: o["marza"]) if not ukryte(stan, o["nazwa"], o["url"])][: zc.get("top", 5)]
         linie = [f"📊 Złoto 1–20 g, top {len(top)} najniższych marż\nspot {spot:.2f} zł/g ({time.strftime('%H:%M', pl)})"]
         for n, o in enumerate(top, 1):
-            linie.append(f"{n}. {o['marza']:.1f}% · {o['nazwa'][:60]}\n   {o['cena']:.0f} zł ({o['cena']/o['g']:.0f} zł/g) · {o['sklep']}\n   {o['url']}")
+            linie.append(f"{n}. {o['marza']:.1f}% · {o['nazwa'][:60]}\n   {o['cena']:.0f} zł ({o['cena']/o['g']:.0f} zł/g) · {o['sklep']}\n   " + odkup_txt(o, "   ") + f"{o['url']}")
         if cid:
             try: tg("sendMessage", chat_id=cid, text="\n".join(linie), disable_web_page_preview="true")
             except Exception as e: print("telegram:", e, file=sys.stderr)

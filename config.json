@@ -111,5 +111,10 @@
       6,
       21
     ]
+  },
+  "spadek_alert": {
+    "wlaczony": true,
+    "dzien_proc": 3.0,
+    "tydzien_proc": 5.0
   }
 }
