@@ -95,8 +95,11 @@ def tg(method, **params):
         return json.loads(r.read())
 
 def chat_id(stan):
-    cid = os.environ.get("TELEGRAM_CHAT_ID") or stan.get("chat_id")
+    cid = os.environ.get("TELEGRAM_CHAT_ID") or str(CFG.get("telegram_chat_id") or "") or stan.get("chat_id")
     if cid:
+        if not stan.get("powitano"):
+            tg("sendMessage", chat_id=cid, text="✅ Bot błędów cenowych połączony. Od teraz tu będą powiadomienia.")
+            stan["powitano"] = 1
         return cid
     upd = tg("getUpdates").get("result", [])
     for u in reversed(upd):
@@ -104,6 +107,7 @@ def chat_id(stan):
         if msg.get("chat", {}).get("id"):
             stan["chat_id"] = str(msg["chat"]["id"])
             tg("sendMessage", chat_id=stan["chat_id"], text="✅ Bot błędów cenowych połączony. Od teraz tu będą powiadomienia.")
+            stan["powitano"] = 1
             return stan["chat_id"]
     print("Brak chat_id: napisz cokolwiek do swojego bota w Telegramie.", file=sys.stderr)
     return None
