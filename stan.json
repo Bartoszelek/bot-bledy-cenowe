@@ -42,6 +42,7 @@
 "www.hotukdeals.com:5055491",
 "www.hotukdeals.com:5055492",
 "www.hotukdeals.com:5055493",
+"www.hotukdeals.com:5055494",
 "www.mydealz.de:2841117",
 "www.mydealz.de:2862139",
 "www.mydealz.de:2888344",
@@ -76,6 +77,8 @@
 "www.mydealz.de:2888439",
 "www.mydealz.de:2888440",
 "www.mydealz.de:2888441",
+"www.mydealz.de:2888442",
+"www.mydealz.de:2888443",
 "www.pepper.pl:1407922",
 "www.pepper.pl:1407931",
 "www.pepper.pl:1407938",
@@ -122,14 +125,16 @@
 "www.pepper.pl:1407984",
 "www.pepper.pl:1407985",
 "www.pepper.pl:1407988",
-"www.pepper.pl:1407989"
+"www.pepper.pl:1407989",
+"www.pepper.pl:1407991",
+"www.pepper.pl:1407992"
 ],
-"ostatni_bieg": 1796305549,
+"ostatni_bieg": 1796305618,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
 "przyciski": {},
 "tg_offset": 106836845,
 "zloto_alerty": {},
-"zloto_podsum": "2026-12-03"
+"zloto_podsum": "2026-12-03 8"
 }
