@@ -230,6 +230,9 @@ def zloto(stan, cid, pepper_zloto):
     oferty = Z.oferty() + pepper_zloto
     for o in oferty:
         o["marza"] = 100 * (o["cena"] / (o["g"] * spot) - 1)
+    if os.environ.get("RAPORT_TERAZ") == "true":
+        for o in sorted(oferty, key=lambda o: o["marza"])[:20]:
+            print(f"DBG {o['marza']:5.1f}% {o['g']:6.2f}g {o['cena']:9.2f} odk={o.get('odkup')} {o['sklep']} | {o['nazwa'][:50]} | {o['url']}")
     alerty = stan.setdefault("zloto_alerty", {})
     teraz = time.time()
     for o in sorted(oferty, key=lambda o: o["marza"]):
