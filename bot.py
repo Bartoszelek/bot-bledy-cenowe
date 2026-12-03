@@ -293,8 +293,24 @@ ZLOTO_RX = re.compile(r"(?:sztab\w*|monet\w*|krugerrand|maple ?leaf|filharmonik\
                       + r"|\bgoldbarren\b|\bgoldmünze|\bkrugerrand\b", re.I)
 NIE_ZLOTO = re.compile(r"kerrygold|butter|masło|maslo|goldfish|golden|goldwell|schwarzkopf|gold ?edition|gold ?member|gold ?pass|gold ?card|nespresso|kawa|coffee|ps plus|game ?pass|amex|plated|vergoldet|pozłac|złocon|srebr|silver|silber", re.I)
 
+def slot_zalegly(stan):
+    """Czy zaległy jest raport (rynek 6/21, top 5 marż 8/18)."""
+    pl = time.gmtime(time.time() + 3600)
+    dzis = time.strftime("%Y-%m-%d", pl)
+    for klucz, godz in (("raport_rynku", CFG.get("raport_rynku", {}).get("godziny", [6, 21])),
+                        ("zloto_podsum", CFG.get("zloto", {}).get("zestawienie_godziny", [8, 18]))):
+        slot = max([g for g in godz if pl.tm_hour >= g], default=None)
+        if slot is not None and stan.get(klucz) != f"{dzis} {slot}":
+            return True
+    return False
+
 def main():
     stan = json.load(open(STAN, encoding="utf-8")) if os.path.exists(STAN) else {}
+    co_ile = CFG.get("sprawdzaj_co_min", 120) * 60
+    if (os.environ.get("RAPORT_TERAZ") != "true" and time.time() - stan.get("ostatni_bieg", 0) < co_ile - 300
+            and not slot_zalegly(stan)):
+        print("Za wcześnie na kolejne sprawdzenie, czekam.")
+        return
     widziane = set(stan.get("widziane", []))
     cid = chat_id(stan) if os.environ.get("TELEGRAM_TOKEN") else None
     if cid:

@@ -121,5 +121,6 @@
     "wlaczony": true,
     "dzien_proc": 3.0,
     "tydzien_proc": 6.0
-  }
+  },
+  "sprawdzaj_co_min": 120
 }
