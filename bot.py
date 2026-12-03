@@ -208,11 +208,20 @@ def alert_spadku(stan, cid, spot):
     dz, tg_ = 100 * (spot / wczoraj - 1), 100 * (spot / tydz - 1)
     print(f"Złoto: zmiana dzień {dz:+.2f}%, tydzień {tg_:+.2f}%")
     wyslane = stan.setdefault("spadek_wyslane", {})
-    for typ, zm, prog, opis in (("dzien", dz, sc.get("dzien_proc", 3.0), "od wczorajszego zamknięcia"),
-                                ("tydzien", tg_, sc.get("tydzien_proc", 5.0), "w ciągu tygodnia (5 sesji)")):
-        if zm <= -prog and wyslane.get(typ) != dzis:
+    wc = CFG.get("wzrost_alert", {})
+    reguly = [("dzien", dz, -sc.get("dzien_proc", 3.0), "od wczorajszego zamknięcia"),
+              ("tydzien", tg_, -sc.get("tydzien_proc", 5.0), "w ciągu tygodnia (5 sesji)")]
+    if wc.get("wlaczony", True):
+        reguly += [("dzien_w", dz, wc.get("dzien_proc", 3.0), "od wczorajszego zamknięcia"),
+                   ("tydzien_w", tg_, wc.get("tydzien_proc", 6.0), "w ciągu tygodnia (5 sesji)")]
+    for typ, zm, prog, opis in reguly:
+        trafione = zm <= prog if prog < 0 else zm >= prog
+        if trafione and wyslane.get(typ) != dzis:
             wyslane[typ] = dzis
-            tekst = f"📉 Złoto spada: {zm:.1f}% {opis}\nTeraz {spot:.2f} zł/g ({spot*31.1035:,.0f} zł/oz). Może to dobry moment na zakup.".replace(",", " ")
+            if prog < 0:
+                tekst = f"📉 Złoto spada: {zm:.1f}% {opis}\nTeraz {spot:.2f} zł/g ({spot*31.1035:,.0f} zł/oz). Może to dobry moment na zakup.".replace(",", " ")
+            else:
+                tekst = f"📈 Złoto rośnie: +{zm:.1f}% {opis}\nTeraz {spot:.2f} zł/g ({spot*31.1035:,.0f} zł/oz).".replace(",", " ")
             print(tekst)
             if cid:
                 try: tg("sendMessage", chat_id=cid, text=tekst)

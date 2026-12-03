@@ -85,7 +85,29 @@ def sklep_mennica_kapitalowa():
             print("Mennica Kapitałowa:", e)
     return out
 
-SKLEPY = {"Mennica Skarbowa": sklep_mennica_skarbowa, "Mennica Polska": sklep_mennica_polska, "Tavex": sklep_tavex, "Mennica Kapitałowa": sklep_mennica_kapitalowa}
+def sklep_olx():
+    """OLX: tylko ogłoszenia firm (isBusiness), tylko złote sztabki i monety 1–20 g."""
+    out = {}
+    for q in ["sztabka-złota", "złota-moneta", "krugerrand", "uncja-złota", "złoto-inwestycyjne"]:
+        try:
+            h = get("https://www.olx.pl/oferty/q-" + urllib.request.quote(q) + "/")
+            m = re.search(r'window\.__PRERENDERED_STATE__\s*=\s*("(?:\\.|[^"\\])*")', h)
+            ads = json.loads(json.loads(m.group(1)))["listing"]["listing"]["ads"]
+        except Exception as e:
+            print("OLX:", q, e); continue
+        for a in ads:
+            t = a.get("title") or ""
+            if not a.get("isBusiness") or not a.get("price"): continue
+            if not re.search(r"zło|zlot|gold|krugerrand", t, re.I): continue
+            if re.search(r"skup|srebr|pozłac|złocon|biżuter|bizuter|pierścion|łańcusz|kolczyk|replika|kopia|medal", t, re.I): continue
+            w = waga(t)
+            c = ((a["price"].get("regularPrice") or {}).get("value"))
+            if not w or w < 0.9 or w > 21 or not c: continue
+            firma = (a.get("user") or {}).get("company_name") or (a.get("user") or {}).get("name") or "firma"
+            out[a["url"]] = (f"{t} [{firma}]", w, float(c))
+    return out
+
+SKLEPY = {"Mennica Skarbowa": sklep_mennica_skarbowa, "Mennica Polska": sklep_mennica_polska, "Tavex": sklep_tavex, "Mennica Kapitałowa": sklep_mennica_kapitalowa, "OLX (firmy)": sklep_olx}
 
 def oferty():
     wszystkie = []
