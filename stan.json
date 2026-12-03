@@ -48,6 +48,10 @@
 "www.hotukdeals.com:5055497",
 "www.hotukdeals.com:5055498",
 "www.hotukdeals.com:5055499",
+"www.hotukdeals.com:5055500",
+"www.hotukdeals.com:5055501",
+"www.hotukdeals.com:5055502",
+"www.hotukdeals.com:5055503",
 "www.mydealz.de:2841117",
 "www.mydealz.de:2862139",
 "www.mydealz.de:2888344",
@@ -89,6 +93,16 @@
 "www.mydealz.de:2888446",
 "www.mydealz.de:2888448",
 "www.mydealz.de:2888449",
+"www.mydealz.de:2888451",
+"www.mydealz.de:2888452",
+"www.mydealz.de:2888453",
+"www.mydealz.de:2888454",
+"www.mydealz.de:2888455",
+"www.mydealz.de:2888456",
+"www.mydealz.de:2888457",
+"www.mydealz.de:2888458",
+"www.mydealz.de:2888459",
+"www.mydealz.de:2888460",
 "www.pepper.pl:1407922",
 "www.pepper.pl:1407931",
 "www.pepper.pl:1407938",
@@ -141,9 +155,13 @@
 "www.pepper.pl:1407992",
 "www.pepper.pl:1407993",
 "www.pepper.pl:1407994",
-"www.pepper.pl:1407998"
+"www.pepper.pl:1407998",
+"www.pepper.pl:1407999",
+"www.pepper.pl:1408000",
+"www.pepper.pl:1408001",
+"www.pepper.pl:1408003"
 ],
-"ostatni_bieg": 1796306205,
+"ostatni_bieg": 1796306626,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -201,5 +219,6 @@
 "au_g": 482.7528606105422,
 "ag_oz": 180.52234760742186
 }
-}
+},
+"spadek_wyslane": {}
 }
