@@ -98,6 +98,10 @@
   "zloto": {
     "wlaczone": true,
     "max_marza_proc": 2.0,
-    "podsumowanie_dzienne": true
+    "zestawienie_godziny": [
+      8,
+      18
+    ],
+    "top": 5
   }
 }

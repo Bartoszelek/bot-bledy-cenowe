@@ -207,22 +207,24 @@ def zloto(stan, cid, pepper_zloto):
         poprz = alerty.get(o["url"])
         if poprz and o["cena"] >= poprz["cena"] and teraz - poprz["t"] < 24 * 3600: continue
         alerty[o["url"]] = {"cena": o["cena"], "t": teraz}
-        tekst = (f"🥇 ZŁOTO: marża {o['marza']:.1f}% ponad spot\n{o['nazwa']}\n"
+        tekst = (f"🚨🥇 BŁĄD CENOWY ZŁOTO: marża {o['marza']:.1f}% ponad spot\n{o['nazwa']}\n"
                  f"💰 {o['cena']:.2f} zł · {o['g']:g} g · {o['cena']/o['g']:.2f} zł/g\n"
                  f"📈 spot {spot:.2f} zł/g · 🏬 {o['sklep']}\n{o['url']}")
         wyslij(stan, cid, tekst, o["url"], o["nazwa"])
-    # dzienne zestawienie najtańszych (po 8:00 czasu polskiego)
-    dzis = time.strftime("%Y-%m-%d", time.gmtime(teraz + 3600))
-    if zc.get("podsumowanie_dzienne", True) and stan.get("zloto_podsum") != dzis and time.gmtime(teraz + 3600).tm_hour >= 8 and oferty:
-        stan["zloto_podsum"] = dzis
-        najl = {}
-        for o in oferty:
-            k = Z.koszyk(o["g"])
-            if k not in najl or o["marza"] < najl[k]["marza"]: najl[k] = o
-        linie = [f"📊 Złoto dziś: spot {spot:.2f} zł/g. Najniższe marże:"]
-        for k in sorted(najl):
-            o = najl[k]
-            linie.append(f"• {k:g} g: {o['marza']:.1f}%, {o['cena']:.0f} zł, {o['sklep']}\n  {o['url']}")
+    # zestawienie top 5 najniższych marż, 2 razy dziennie (godziny czasu polskiego z config.json)
+    pl = time.gmtime(teraz + 3600)
+    dzis = time.strftime("%Y-%m-%d", pl)
+    godziny = sorted(zc.get("zestawienie_godziny", [8, 18]))
+    slot = max([g for g in godziny if pl.tm_hour >= g], default=None)
+    if slot is not None and stan.get("zloto_podsum") != f"{dzis} {slot}" and oferty:
+        stan["zloto_podsum"] = f"{dzis} {slot}"
+        top = [o for o in sorted(oferty, key=lambda o: o["marza"]) if not ukryte(stan, o["nazwa"], o["url"])][: zc.get("top", 5)]
+        linie = [f"📊 Złoto 1–20 g, top {len(top)} najniższych marż
+spot {spot:.2f} zł/g ({time.strftime('%H:%M', pl)})"]
+        for n, o in enumerate(top, 1):
+            linie.append(f"{n}. {o['marza']:.1f}% · {o['nazwa'][:60]}
+   {o['cena']:.0f} zł ({o['cena']/o['g']:.0f} zł/g) · {o['sklep']}
+   {o['url']}")
         if cid:
             try: tg("sendMessage", chat_id=cid, text="\n".join(linie), disable_web_page_preview="true")
             except Exception as e: print("telegram:", e, file=sys.stderr)
