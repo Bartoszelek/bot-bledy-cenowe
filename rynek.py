@@ -31,7 +31,7 @@ def uzupelnij_historie(hist):
             print("yahoo", sym, e)
 
 def zmiana(a, b):
-    return f"{100*(a/b-1):+.1f}%" if a and b else "  –  "
+    return f"{100*(a/b-1):+.1f}%" if a and b else " –"
 
 def raport(stan):
     hist = stan.setdefault("rynek", {})
@@ -49,7 +49,7 @@ def raport(stan):
              f"💵 USD/PLN: {c['usd']:.4f}",
              f"Tydzień (od {tydz[8:10]}.{tydz[5:7]}): złoto {zmiana(c['au_g'], hist[tydz].get('au_g')).strip()}, "
              f"srebro {zmiana(c['ag_oz'], hist[tydz].get('ag_oz')).strip()}, USD {zmiana(c['usd'], hist[tydz].get('usd')).strip()}",
-             "", "<pre>dzień   złoto zł/g      srebro zł/oz     USD"]
+             "", "<pre>dzień złoto/g   srebro/oz  USD"]
     pokaz = dni[1:] if len(dni) > 7 else dni
     def ostatnie(klucz, przed):
         for k in reversed([k for k in sorted(hist) if k < przed]):
@@ -58,9 +58,10 @@ def raport(stan):
     for d in pokaz:
         h = hist[d]
         kol = []
-        for klucz, fmt in (("au_g", "{:.2f}"), ("ag_oz", "{:.2f}"), ("usd", "{:.4f}")):
+        for klucz, fmt in (("au_g", "{:.0f}"), ("ag_oz", "{:.0f}"), ("usd", "{:.2f}")):
             v = h.get(klucz)
-            kol.append(f"{fmt.format(v)} {zmiana(v, ostatnie(klucz, d)):>6}" if v else "   –")
-        linie.append(f"{d[8:10]}.{d[5:7]}  {kol[0]:<15} {kol[1]:<15} {kol[2]}")
-    linie.append("</pre>")
+            zm = zmiana(v, ostatnie(klucz, d)).strip().replace("%", "")
+            kol.append(f"{fmt.format(v)}{zm:>5}" if v else "  –      ")
+        linie.append(f"{d[8:10]}.{d[5:7]} {kol[0]:<9} {kol[1]:<9} {kol[2]}")
+    linie.append("</pre>zmiana w % do poprzedniego dnia")
     return "\n".join(linie)

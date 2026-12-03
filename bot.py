@@ -239,6 +239,7 @@ def zloto(stan, cid, pepper_zloto):
     oferty = Z.oferty() + pepper_zloto
     for o in oferty:
         o["marza"] = 100 * (o["cena"] / (o["g"] * spot) - 1)
+    oferty = [o for o in oferty if o["marza"] > -20]
     if os.environ.get("RAPORT_TERAZ") == "true":
         for o in sorted(oferty, key=lambda o: o["marza"])[:20]:
             print(f"DBG {o['marza']:5.1f}% {o['g']:6.2f}g {o['cena']:9.2f} odk={o.get('odkup')} {o['sklep']} | {o['nazwa'][:50]} | {o['url']}")
@@ -286,7 +287,11 @@ def raport_rynku(stan, cid):
         try: tg("sendMessage", chat_id=cid, text=tekst, parse_mode="HTML")
         except Exception as e: print("telegram:", e, file=sys.stderr)
 
-ZLOTO_RX = re.compile(r"(sztab|monet|krugerrand|maple ?leaf|filharmonik|philharmoniker|britannia|kangur|kangaroo|bizon|buffalo|eagle|sovereign|barren|münze|muenze|unze|ounce|\boz\b).{0,40}(zło|zlot|gold)|(zło|zlot|gold).{0,40}(sztab|monet|bar\b|bars\b|barren|coin|münze|muenze|unze|ounce|\boz\b|\d+ ?g\b|krugerrand|sovereign)|goldbarren|goldmünze|krugerrand", re.I)
+GOLD = r"(?:\bzłot\w*|\bzlot\w*|\bgold\b|\bau\b|\bgoldbarren\b|\bgoldmünze\w*)"
+ZLOTO_RX = re.compile(r"(?:sztab\w*|monet\w*|krugerrand|maple ?leaf|filharmonik\w*|philharmoniker|britannia|kangur\w*|kangaroo|bizon|buffalo|eagle|sovereign|barren|münze|muenze|unze|ounce|\boz\b)\W+(?:\w+\W+){0,5}" + GOLD
+                      + r"|" + GOLD + r"\W+(?:\w+\W+){0,5}(?:sztab\w*|monet\w*|bar|bars|barren|coin|coins|münze\w*|unze|ounce|oz|krugerrand|sovereign|999\.?9?|24 ?k|24 ?kt)\b"
+                      + r"|\bgoldbarren\b|\bgoldmünze|\bkrugerrand\b", re.I)
+NIE_ZLOTO = re.compile(r"kerrygold|butter|masło|maslo|goldfish|golden|goldwell|schwarzkopf|gold ?edition|gold ?member|gold ?pass|gold ?card|nespresso|kawa|coffee|ps plus|game ?pass|amex|plated|vergoldet|pozłac|złocon|srebr|silver|silber", re.I)
 
 def main():
     stan = json.load(open(STAN, encoding="utf-8")) if os.path.exists(STAN) else {}
@@ -316,7 +321,7 @@ def main():
             tytul = t.get("title", "")
             url = (f"https://{zr['host']}/promocje/{t.get('titleSlug')}-{t['threadId']}" if zr["host"] == "www.pepper.pl"
                    else t.get("shareableLink") or f"https://{zr['host']}")
-            if ZLOTO_RX.search(tytul) and not re.search(r"srebr|silver|silber|pozłac|plated|vergoldet|gold-plated|złocon", tytul, re.I):
+            if ZLOTO_RX.search(tytul) and not NIE_ZLOTO.search(tytul):
                 from zloto_parse import waga
                 w = waga(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
                 if w and 0.9 <= w <= 21 and c > 0:
@@ -362,6 +367,8 @@ def main():
                  f"💰 {cena:.2f} {zr['waluta']}" + (f" (≈{z['cena_pln']:.0f} zł)" if zr["kurs_pln"] != 1 else "") + (f" zamiast {stara:.2f} {zr['waluta']}" if stara else "")]
         if z["g"] and spot_g and z["cena_pln"]:
             m = 100 * (z["cena_pln"] / (z["g"] * spot_g) - 1)
+            if m < -20:
+                print("pomijam nierealną marżę", m, t.get("title")); continue
             linie.append(f"📈 marża ok. {m:.1f}% ponad spot ({z['g']:g} g, spot {spot_g:.2f} zł/g)")
         linie.append(f"🏬 {sklep} · 🌡 {round(t.get('temperature') or 0)}°")
         if zr["kurs_pln"] != 1:
