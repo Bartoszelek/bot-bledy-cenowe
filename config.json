@@ -94,5 +94,10 @@
     "termostat",
     "głowic"
   ],
-  "telegram_chat_id": "8510144979"
+  "telegram_chat_id": "8510144979",
+  "zloto": {
+    "wlaczone": true,
+    "max_marza_proc": 2.0,
+    "podsumowanie_dzienne": true
+  }
 }

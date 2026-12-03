@@ -90,33 +90,153 @@ def ocen_modelem(k):
 
 def tg(method, **params):
     tok = os.environ["TELEGRAM_TOKEN"]
+    if "reply_markup" in params and not isinstance(params["reply_markup"], str):
+        params["reply_markup"] = json.dumps(params["reply_markup"])
     data = urllib.parse.urlencode(params).encode()
-    with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/{method}", data=data, timeout=20) as r:
+    with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/{method}", data=data, timeout=25) as r:
         return json.loads(r.read())
 
 def chat_id(stan):
     cid = os.environ.get("TELEGRAM_CHAT_ID") or str(CFG.get("telegram_chat_id") or "") or stan.get("chat_id")
-    if cid:
-        if not stan.get("powitano"):
-            tg("sendMessage", chat_id=cid, text="✅ Bot błędów cenowych połączony. Od teraz tu będą powiadomienia.")
-            stan["powitano"] = 1
-        return cid
-    upd = tg("getUpdates").get("result", [])
-    for u in reversed(upd):
-        msg = u.get("message") or u.get("channel_post") or {}
-        if msg.get("chat", {}).get("id"):
-            stan["chat_id"] = str(msg["chat"]["id"])
-            tg("sendMessage", chat_id=stan["chat_id"], text="✅ Bot błędów cenowych połączony. Od teraz tu będą powiadomienia.")
-            stan["powitano"] = 1
-            return stan["chat_id"]
-    print("Brak chat_id: napisz cokolwiek do swojego bota w Telegramie.", file=sys.stderr)
-    return None
+    if cid and not stan.get("powitano"):
+        tg("sendMessage", chat_id=cid, text="✅ Bot błędów cenowych połączony. Od teraz tu będą powiadomienia.")
+        stan["powitano"] = 1
+    return cid
+
+# ---------- „Nie interesuje mnie” ----------
+POMOC = ("Jak ukrywać oferty:\n• przycisk 🚫 pod powiadomieniem ukrywa tę ofertę,\n• przycisk 🙈 ukrywa podobne (ten sam produkt),\n"
+         "• napisz „nie interesuje <słowo>”, np. „nie interesuje iphone”, a nie pokażę już nic z tym słowem,\n"
+         "• „lista” pokazuje ukryte słowa, „przywróć <słowo>” cofa ukrycie.")
+
+def podobne_klucz(tytul):
+    slowa = [w for w in re.findall(r"[a-ząćęłńóśźż0-9]+", tytul.lower()) if len(w) > 2][:4]
+    return " ".join(slowa)
+
+def ukryte(stan, tytul, klucz_id):
+    if klucz_id in stan.get("ukryte_id", []):
+        return True
+    t = tytul.lower()
+    return any(s in t for s in stan.get("ukryte_slowa", []))
+
+def odbierz_odpowiedzi(stan, cid):
+    """Czyta przyciski i wiadomości z Telegrama i aktualizuje listę ukrytych."""
+    try:
+        r = tg("getUpdates", offset=stan.get("tg_offset", 0), timeout=0)
+    except Exception as e:
+        print("telegram getUpdates:", e, file=sys.stderr); return
+    if not r.get("ok"):
+        print("telegram getUpdates nie ok:", r, file=sys.stderr); return
+    slowa = stan.setdefault("ukryte_slowa", []); ids = stan.setdefault("ukryte_id", [])
+    mapa = stan.setdefault("przyciski", {})
+    for u in r.get("result", []):
+        stan["tg_offset"] = u["update_id"] + 1
+        if "callback_query" in u:
+            q = u["callback_query"]; d = q.get("data", "")
+            typ, _, nr = d.partition(":")
+            info = mapa.get(nr, {})
+            odp = "Nie znam już tej oferty."
+            if typ == "h" and info:
+                ids.append(info["id"]); odp = "Ukryłem tę ofertę."
+            elif typ == "p" and info:
+                if info["podobne"] and info["podobne"] not in slowa: slowa.append(info["podobne"])
+                ids.append(info["id"]); odp = f"Nie pokażę już: „{info['podobne']}”."
+            try:
+                tg("answerCallbackQuery", callback_query_id=q["id"], text=odp)
+                tg("sendMessage", chat_id=cid, text="✅ " + odp)
+            except Exception: pass
+            continue
+        m = u.get("message") or {}
+        txt = (m.get("text") or "").strip()
+        if not txt or str(m.get("chat", {}).get("id")) != str(cid):
+            continue
+        low = txt.lower()
+        mm = re.match(r"^(nie interesuje( mnie)?|ukryj|nie pokazuj)\s*:?\s*(.+)$", low)
+        if m.get("reply_to_message") and re.match(r"^(nie interesuje|ukryj|nie pokazuj)", low) and not (mm and mm.group(3).strip()):
+            podpis = (m["reply_to_message"].get("text") or "").split("\n")
+            tytul = podpis[1] if len(podpis) > 1 else ""
+            k = podobne_klucz(tytul)
+            if k and k not in slowa: slowa.append(k)
+            odp = f"Nie pokażę już: „{k}”."
+        elif mm:
+            k = mm.group(3).strip(" .!\"'„”")
+            if k and k not in slowa: slowa.append(k)
+            odp = f"Nie pokażę już ofert ze słowem „{k}”."
+        elif low.startswith(("przywróć", "przywroc", "pokazuj")):
+            k = low.split(None, 1)[1].strip() if " " in low else ""
+            if k in slowa: slowa.remove(k)
+            odp = f"Przywróciłem „{k}”." if k else "Napisz: przywróć <słowo>."
+        elif low in ("lista", "/lista"):
+            odp = "Ukryte słowa:\n" + ("\n".join("• " + s for s in slowa) if slowa else "(brak)")
+        else:
+            odp = POMOC
+        try: tg("sendMessage", chat_id=cid, text=odp)
+        except Exception: pass
+    stan["ukryte_id"] = ids[-3000:]
+
+def wyslij(stan, cid, tekst, klucz_id, tytul):
+    print(tekst + "\n")
+    if not cid: return
+    mapa = stan.setdefault("przyciski", {})
+    nr = str(stan.get("nr_przycisku", 0) + 1); stan["nr_przycisku"] = int(nr)
+    mapa[nr] = {"id": klucz_id, "podobne": podobne_klucz(tytul)}
+    if len(mapa) > 400:
+        for k in sorted(mapa, key=int)[:-400]: mapa.pop(k)
+    kb = {"inline_keyboard": [[{"text": "🚫 Ukryj tę ofertę", "callback_data": f"h:{nr}"},
+                               {"text": "🙈 Ukryj podobne", "callback_data": f"p:{nr}"}]]}
+    try:
+        tg("sendMessage", chat_id=cid, text=tekst, reply_markup=kb)
+    except Exception as e:
+        print("telegram: błąd", e, file=sys.stderr)
+
+# ---------- Złoto ----------
+def zloto(stan, cid, pepper_zloto):
+    zc = CFG.get("zloto", {})
+    if not zc.get("wlaczone", True): return
+    import zloto as Z
+    spot, zrodlo = Z.spot_pln_g()
+    prog = zc.get("max_marza_proc", 2.0)
+    print(f"Złoto: {spot:.2f} zł/g ({zrodlo}), próg marży {prog}%")
+    oferty = Z.oferty() + pepper_zloto
+    for o in oferty:
+        o["marza"] = 100 * (o["cena"] / (o["g"] * spot) - 1)
+    alerty = stan.setdefault("zloto_alerty", {})
+    teraz = time.time()
+    for o in sorted(oferty, key=lambda o: o["marza"]):
+        if o["marza"] >= prog: break
+        if ukryte(stan, o["nazwa"], o["url"]): continue
+        poprz = alerty.get(o["url"])
+        if poprz and o["cena"] >= poprz["cena"] and teraz - poprz["t"] < 24 * 3600: continue
+        alerty[o["url"]] = {"cena": o["cena"], "t": teraz}
+        tekst = (f"🥇 ZŁOTO: marża {o['marza']:.1f}% ponad spot\n{o['nazwa']}\n"
+                 f"💰 {o['cena']:.2f} zł · {o['g']:g} g · {o['cena']/o['g']:.2f} zł/g\n"
+                 f"📈 spot {spot:.2f} zł/g · 🏬 {o['sklep']}\n{o['url']}")
+        wyslij(stan, cid, tekst, o["url"], o["nazwa"])
+    # dzienne zestawienie najtańszych (po 8:00 czasu polskiego)
+    dzis = time.strftime("%Y-%m-%d", time.gmtime(teraz + 3600))
+    if zc.get("podsumowanie_dzienne", True) and stan.get("zloto_podsum") != dzis and time.gmtime(teraz + 3600).tm_hour >= 8 and oferty:
+        stan["zloto_podsum"] = dzis
+        najl = {}
+        for o in oferty:
+            k = Z.koszyk(o["g"])
+            if k not in najl or o["marza"] < najl[k]["marza"]: najl[k] = o
+        linie = [f"📊 Złoto dziś: spot {spot:.2f} zł/g. Najniższe marże:"]
+        for k in sorted(najl):
+            o = najl[k]
+            linie.append(f"• {k:g} g: {o['marza']:.1f}%, {o['cena']:.0f} zł, {o['sklep']}\n  {o['url']}")
+        if cid:
+            try: tg("sendMessage", chat_id=cid, text="\n".join(linie), disable_web_page_preview="true")
+            except Exception as e: print("telegram:", e, file=sys.stderr)
+        print("\n".join(linie))
+
+ZLOTO_RX = re.compile(r"(sztab|monet|krugerrand|maple|filharmonik|britannia|kangur|bizon|buffalo|eagle).{0,40}(zło|zlot|gold)|(zło|zlot|gold).{0,40}(sztab|monet|bar\b|coin|krugerrand)", re.I)
 
 def main():
     stan = json.load(open(STAN, encoding="utf-8")) if os.path.exists(STAN) else {}
     widziane = set(stan.get("widziane", []))
-    pierwszy = not widziane
-    kandydaci = []
+    cid = chat_id(stan) if os.environ.get("TELEGRAM_TOKEN") else None
+    if cid:
+        odbierz_odpowiedzi(stan, cid)
+    kandydaci, pepper_zloto = [], []
     for zr in CFG["zrodla"]:
         nowe = []
         pierwszy_zr = not any(w.startswith(zr["host"] + ":") for w in widziane)
@@ -133,11 +253,20 @@ def main():
         print(f"{zr['host']}: nowych {len(nowe)}")
         for t in nowe:
             widziane.add(f"{zr['host']}:{t['threadId']}")
+            if pierwszy_zr or t.get("isExpired"):
+                continue
+            tytul = t.get("title", "")
+            url = (f"https://{zr['host']}/promocje/{t.get('titleSlug')}-{t['threadId']}" if zr["host"] == "www.pepper.pl"
+                   else t.get("shareableLink") or f"https://{zr['host']}")
+            if ZLOTO_RX.search(tytul) and not re.search(r"srebr|silver|pozłac|plated", tytul, re.I):
+                from zloto_parse import waga
+                w = waga(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
+                if w and 0.9 <= w <= 21 and c > 0:
+                    pepper_zloto.append({"sklep": zr["nazwa"], "url": url, "nazwa": tytul, "g": w, "cena": c})
             ok, rabat, c, s, powod = ocen_kodem(t, zr["kurs_pln"])
-            if ok and not pierwszy_zr:
-                kandydaci.append({"t": t, "zr": zr, "rabat": rabat, "cena_pln": c, "stara_pln": s, "powod": powod})
+            if ok and not ukryte(stan, tytul, url):
+                kandydaci.append({"t": t, "zr": zr, "rabat": rabat, "cena_pln": c, "stara_pln": s, "powod": powod, "url": url})
     print(f"kandydatów: {len(kandydaci)}")
-    cid = chat_id(stan) if (kandydaci or not stan.get("chat_id")) and os.environ.get("TELEGRAM_TOKEN") else stan.get("chat_id")
     for k in kandydaci[: CFG["max_powiadomien"]]:
         ocena = ocen_modelem(k)
         if ocena and ocena[0] < CFG["min_pewnosc_modelu"]:
@@ -155,15 +284,12 @@ def main():
                  f"Powód: {k['powod']}"]
         if ocena:
             linie.append(f"🤖 Ocena: {ocena[0]}/10, {ocena[1]}")
-        linie.append(f"https://{zr['host']}/promocje/{t.get('titleSlug')}-{t['threadId']}" if zr["host"] == "www.pepper.pl"
-                     else t.get("shareableLink") or f"https://{zr['host']}")
-        msg = "\n".join(linie)
-        print(msg)
-        if cid:
-            try:
-                tg("sendMessage", chat_id=cid, text=msg, disable_web_page_preview="false")
-            except Exception as e:
-                print("telegram: błąd", e, file=sys.stderr)
+        linie.append(k["url"])
+        wyslij(stan, cid, "\n".join(linie), k["url"], t.get("title", ""))
+    try:
+        zloto(stan, cid, pepper_zloto)
+    except Exception as e:
+        print("złoto: błąd", e, file=sys.stderr)
     stan["widziane"] = sorted(widziane)[-6000:]
     stan["ostatni_bieg"] = int(time.time())
     json.dump(stan, open(STAN, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
