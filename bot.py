@@ -9,7 +9,7 @@ CFG = json.load(open("config.json", encoding="utf-8"))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
       "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.8"}
 
-def get(url, timeout=25):
+def get(url, timeout=40):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
@@ -115,6 +115,7 @@ def main():
     kandydaci = []
     for zr in CFG["zrodla"]:
         nowe = []
+        pierwszy_zr = not any(w.startswith(zr["host"] + ":") for w in widziane)
         for strona in range(1, CFG["max_stron"] + 1):
             try:
                 lista = watki(zr["host"], zr["sciezka"] + (f"?page={strona}" if strona > 1 else ""))
@@ -123,18 +124,15 @@ def main():
                 break
             swieze = [t for t in lista if f"{zr['host']}:{t['threadId']}" not in widziane]
             nowe += swieze
-            if len(swieze) < len(lista) or not lista or pierwszy:
+            if len(swieze) < len(lista) or not lista or pierwszy_zr:
                 break
         print(f"{zr['host']}: nowych {len(nowe)}")
         for t in nowe:
             widziane.add(f"{zr['host']}:{t['threadId']}")
             ok, rabat, c, s, powod = ocen_kodem(t, zr["kurs_pln"])
-            if ok:
+            if ok and not pierwszy_zr:
                 kandydaci.append({"t": t, "zr": zr, "rabat": rabat, "cena_pln": c, "stara_pln": s, "powod": powod})
     print(f"kandydatów: {len(kandydaci)}")
-    if pierwszy:
-        print("Pierwsze uruchomienie: zapamiętuję istniejące wpisy, bez powiadomień.")
-        kandydaci = []
     cid = chat_id(stan) if (kandydaci or not stan.get("chat_id")) and os.environ.get("TELEGRAM_TOKEN") else stan.get("chat_id")
     for k in kandydaci[: CFG["max_powiadomien"]]:
         ocena = ocen_modelem(k)
