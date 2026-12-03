@@ -194,6 +194,12 @@
 "www.hotukdeals.com:5055786",
 "www.hotukdeals.com:5055788",
 "www.hotukdeals.com:5055789",
+"www.hotukdeals.com:5055790",
+"www.hotukdeals.com:5055791",
+"www.hotukdeals.com:5055792",
+"www.hotukdeals.com:5055793",
+"www.hotukdeals.com:5055794",
+"www.hotukdeals.com:5055795",
 "www.mydealz.de:2836691",
 "www.mydealz.de:2841117",
 "www.mydealz.de:2862139",
@@ -374,11 +380,13 @@
 "www.mydealz.de:2888690",
 "www.mydealz.de:2888691",
 "www.mydealz.de:2888692",
+"www.mydealz.de:2888693",
 "www.mydealz.de:2888694",
 "www.mydealz.de:2888695",
 "www.mydealz.de:2888696",
 "www.mydealz.de:2888697",
 "www.mydealz.de:2888698",
+"www.mydealz.de:2888700",
 "www.pepper.pl:1406288",
 "www.pepper.pl:1407922",
 "www.pepper.pl:1407931",
@@ -569,13 +577,22 @@
 "www.pepper.pl:1408243",
 "www.pepper.pl:1408244",
 "www.pepper.pl:1408245",
-"www.pepper.pl:1408247"
+"www.pepper.pl:1408247",
+"www.pepper.pl:1408248",
+"www.pepper.pl:1408249",
+"www.pepper.pl:1408250",
+"www.pepper.pl:1408251"
 ],
-"ostatni_bieg": 1796332309,
+"ostatni_bieg": 1796332921,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
-"przyciski": {},
+"przyciski": {
+"1": {
+"id": "https://www.hotukdeals.com/share-deal/5055793",
+"podobne": "kerrygold pure irish salted"
+}
+},
 "tg_offset": 106836846,
 "zloto_alerty": {},
 "zloto_podsum": "2026-12-03 18",
@@ -632,5 +649,6 @@
 },
 "spadek_wyslane": {
 "tydzien_w": "2026-12-03"
-}
+},
+"nr_przycisku": 1
 }
