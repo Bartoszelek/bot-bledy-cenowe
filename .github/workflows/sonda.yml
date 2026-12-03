@@ -1,0 +1,12 @@
+name: Sonda sklepów
+on:
+  workflow_dispatch:
+    inputs:
+      adresy: { description: "Adresy oddzielone spacją", required: true }
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python narzedzia/sonda.py ${{ inputs.adresy }}
