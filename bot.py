@@ -273,7 +273,7 @@ def main():
             tytul = t.get("title", "")
             url = (f"https://{zr['host']}/promocje/{t.get('titleSlug')}-{t['threadId']}" if zr["host"] == "www.pepper.pl"
                    else t.get("shareableLink") or f"https://{zr['host']}")
-            if ZLOTO_RX.search(tytul) and not re.search(r"srebr|silver|pozłac|plated", tytul, re.I):
+            if ZLOTO_RX.search(tytul) and not re.search(r"srebr|silver|silber|pozłac|plated|vergoldet|gold-plated|złocon", tytul, re.I):
                 from zloto_parse import waga
                 w = waga(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
                 if w and 0.9 <= w <= 21 and c > 0:
