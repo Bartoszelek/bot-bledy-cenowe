@@ -1,28 +1,30 @@
-name: Bot błędów cenowych
+name: Bot złota
 on:
   schedule:
-    - cron: "*/10 * * * *"   # co 10 min (repo publiczne = darmowe minuty bez limitu)
+    - cron: "3-59/10 * * * *"   # zapas: GitHub uruchamia harmonogram nieregularnie
   workflow_dispatch:
     inputs:
       raport:
         description: "Wyślij teraz raport rynku"
         type: boolean
         default: false
+      petla:
+        description: "Pętla: sprawdzaj co 10 min przez ~5,8 h, potem uruchom się ponownie"
+        type: boolean
+        default: false
 permissions:
   contents: write
+  actions: write
 concurrency: { group: bot, cancel-in-progress: false }
 jobs:
   skan:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q anthropic
-        if: ${{ env.ANTHROPIC_API_KEY != '' }}
-        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
-      - run: python bot.py
+      - name: Sprawdzanie (raz albo w pętli)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -30,7 +32,19 @@ jobs:
           RAPORT_TERAZ: ${{ inputs.raport }}
           ALLEGRO_CLIENT_ID: ${{ secrets.ALLEGRO_CLIENT_ID }}
           ALLEGRO_CLIENT_SECRET: ${{ secrets.ALLEGRO_CLIENT_SECRET }}
-      - name: Zapisz stan
+          PETLA: ${{ inputs.petla }}
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add stan.json; git diff --cached --quiet || git commit -qm "stan" && git push -q
+          N=1; [ "$PETLA" = "true" ] && N=34
+          for i in $(seq 1 $N); do
+            start=$(date +%s)
+            git pull -q --rebase || true
+            python bot.py || echo "bieg $i: błąd"
+            git add stan.json; git diff --cached --quiet || { git commit -qm "stan"; git pull -q --rebase; git push -q || echo "push nieudany"; }
+            export RAPORT_TERAZ=false
+            [ $i -lt $N ] && sleep $(( 600 - ($(date +%s) - start) > 0 ? 600 - ($(date +%s) - start) : 1 ))
+          done
+      - name: Następna pętla
+        if: ${{ always() && inputs.petla }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run bot.yml --repo ${{ github.repository }} -f petla=true
