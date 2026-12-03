@@ -10,3 +10,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python narzedzia/sonda.py ${{ inputs.adresy }}
+      - run: python narzedzia/olx_sonda.py
+        continue-on-error: true
