@@ -15,15 +15,20 @@ def uzupelnij_historie(hist):
             hist.setdefault(r["effectiveDate"], {}).setdefault("usd", r["mid"])
     except Exception as e:
         print("NBP historia:", e)
-    for sym, klucz, dziel in (("xaupln", "au_g", OZ), ("xagpln", "ag_oz", 1)):
+    usd_hist = {d: v["usd"] for d, v in hist.items() if v.get("usd")}
+    def usd_na(d):
+        prev = [k for k in sorted(usd_hist) if k <= d]
+        return usd_hist[prev[-1]] if prev else None
+    for sym, klucz, dziel in (("GC=F", "au_g", OZ), ("SI=F", "ag_oz", 1)):
         try:
-            csv = get(f"https://stooq.pl/q/d/l/?s={sym}&i=d", timeout=20).strip().splitlines()
-            for l in csv[-10:]:
-                p = l.split(",")
-                if len(p) >= 5 and p[0][:2] == "20":
-                    hist.setdefault(p[0], {}).setdefault(klucz, float(p[4]) / dziel)
+            j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=15d&interval=1d"))["chart"]["result"][0]
+            for ts, cl in zip(j["timestamp"], j["indicators"]["quote"][0]["close"]):
+                d = time.strftime("%Y-%m-%d", time.gmtime(ts + 3600 * 6))
+                u = usd_na(d)
+                if cl and u:
+                    hist.setdefault(d, {}).setdefault(klucz, cl * u / dziel)
         except Exception as e:
-            print("stooq", sym, e)
+            print("yahoo", sym, e)
 
 def zmiana(a, b):
     return f"{100*(a/b-1):+.1f}%" if a and b else "  –  "
@@ -42,17 +47,20 @@ def raport(stan):
              f"🥇 Złoto: {c['au_g']:.2f} zł/g · {c['au_g']*OZ:,.0f} zł/oz · {c['au_oz_usd']:,.0f} $/oz".replace(",", " "),
              f"🥈 Srebro: {c['ag_oz']:.2f} zł/oz · {c['ag_oz_usd']:.2f} $/oz",
              f"💵 USD/PLN: {c['usd']:.4f}",
-             f"Tydzień (od {tydz[8:10]}.{tydz[5:7]}): złoto {zmiana(c['au_g'], hist[tydz].get('au_g'))}, "
-             f"srebro {zmiana(c['ag_oz'], hist[tydz].get('ag_oz'))}, USD {zmiana(c['usd'], hist[tydz].get('usd'))}",
+             f"Tydzień (od {tydz[8:10]}.{tydz[5:7]}): złoto {zmiana(c['au_g'], hist[tydz].get('au_g')).strip()}, "
+             f"srebro {zmiana(c['ag_oz'], hist[tydz].get('ag_oz')).strip()}, USD {zmiana(c['usd'], hist[tydz].get('usd')).strip()}",
              "", "<pre>dzień   złoto zł/g      srebro zł/oz     USD"]
-    poprz = None
-    for d in dni[1:] if len(dni) > 7 else dni:
+    pokaz = dni[1:] if len(dni) > 7 else dni
+    def ostatnie(klucz, przed):
+        for k in reversed([k for k in sorted(hist) if k < przed]):
+            if hist[k].get(klucz): return hist[k][klucz]
+        return None
+    for d in pokaz:
         h = hist[d]
-        p = hist[poprz] if poprz else hist.get(dni[dni.index(d) - 1], {}) if dni.index(d) > 0 else {}
-        au = f"{h['au_g']:.2f} {zmiana(h.get('au_g'), p.get('au_g')):>6}" if h.get("au_g") else "   –          "
-        ag = f"{h['ag_oz']:.2f} {zmiana(h.get('ag_oz'), p.get('ag_oz')):>6}" if h.get("ag_oz") else "   –          "
-        us = f"{h['usd']:.4f} {zmiana(h.get('usd'), p.get('usd')):>6}" if h.get("usd") else "  –"
-        linie.append(f"{d[8:10]}.{d[5:7]}  {au:<15} {ag:<15} {us}")
-        poprz = d
+        kol = []
+        for klucz, fmt in (("au_g", "{:.2f}"), ("ag_oz", "{:.2f}"), ("usd", "{:.4f}")):
+            v = h.get(klucz)
+            kol.append(f"{fmt.format(v)} {zmiana(v, ostatnie(klucz, d)):>6}" if v else "   –")
+        linie.append(f"{d[8:10]}.{d[5:7]}  {kol[0]:<15} {kol[1]:<15} {kol[2]}")
     linie.append("</pre>")
     return "\n".join(linie)

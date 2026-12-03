@@ -2,7 +2,12 @@ name: Bot błędów cenowych
 on:
   schedule:
     - cron: "*/10 * * * *"   # co 10 min (repo publiczne = darmowe minuty bez limitu)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      raport:
+        description: "Wyślij teraz raport rynku"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: { group: bot, cancel-in-progress: false }
@@ -22,6 +27,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RAPORT_TERAZ: ${{ inputs.raport }}
       - name: Zapisz stan
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com

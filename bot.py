@@ -233,8 +233,9 @@ def raport_rynku(stan, cid):
     pl = time.gmtime(time.time() + 3600)
     dzis = time.strftime("%Y-%m-%d", pl)
     slot = max([g for g in sorted(rc.get("godziny", [6, 21])) if pl.tm_hour >= g], default=None)
-    if slot is None or stan.get("raport_rynku") == f"{dzis} {slot}": return
-    stan["raport_rynku"] = f"{dzis} {slot}"
+    if os.environ.get("RAPORT_TERAZ") != "true":
+        if slot is None or stan.get("raport_rynku") == f"{dzis} {slot}": return
+        stan["raport_rynku"] = f"{dzis} {slot}"
     import rynek
     tekst = rynek.raport(stan)
     print(tekst)
