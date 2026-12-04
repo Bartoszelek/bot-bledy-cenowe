@@ -42,7 +42,7 @@ jobs:
             python bot.py || echo "bieg $i: błąd"
             git add stan.json; git diff --cached --quiet || { git commit -qm "stan"; git pull -q --rebase; git push -q || echo "push nieudany"; }
             export RAPORT_TERAZ=false
-            [ $i -lt $N ] && sleep $(( 600 - ($(date +%s) - start) > 0 ? 600 - ($(date +%s) - start) : 1 ))
+            if [ $i -lt $N ]; then sleep $(( 600 - ($(date +%s) - start) > 0 ? 600 - ($(date +%s) - start) : 1 )); fi
           done
       - name: Następna pętla
         if: ${{ always() && inputs.petla }}
