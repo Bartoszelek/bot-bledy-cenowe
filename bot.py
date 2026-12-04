@@ -252,7 +252,7 @@ def zloto(stan, cid, pepper_zloto):
         if poprz and o["cena"] >= poprz["cena"] and teraz - poprz["t"] < 24 * 3600: continue
         alerty[o["url"]] = {"cena": o["cena"], "t": teraz}
         tekst = (f"🚨🥇 BŁĄD CENOWY ZŁOTO: marża {o['marza']:.1f}% ponad spot\n{o['nazwa']}\n"
-                 f"💰 {o['cena']:.2f} zł · {o['g']:g} g · {o['cena']/o['g']:.2f} zł/g\n"
+                 f"💰 {o['cena']:.2f} zł · {o['g']:g} g czystego złota · {o['cena']/o['g']:.2f} zł/g\n"
                  f"📈 spot {spot:.2f} zł/g · 🏬 {o['sklep']}\n" + odkup_txt(o) + f"{o['url']}")
         wyslij(stan, cid, tekst, o["url"], o["nazwa"])
     # zestawienie top 5 najniższych marż, 2 razy dziennie (godziny czasu polskiego z config.json)
@@ -265,7 +265,7 @@ def zloto(stan, cid, pepper_zloto):
         top = [o for o in sorted(oferty, key=lambda o: o["marza"]) if not ukryte(stan, o["nazwa"], o["url"])][: zc.get("top", 5)]
         linie = [f"📊 Złoto 1–20 g, top {len(top)} najniższych marż\nspot {spot:.2f} zł/g ({time.strftime('%H:%M', pl)})"]
         for n, o in enumerate(top, 1):
-            linie.append(f"{n}. {o['marza']:.1f}% · {o['nazwa'][:60]}\n   {o['cena']:.0f} zł ({o['cena']/o['g']:.0f} zł/g) · {o['sklep']}\n   " + odkup_txt(o, "   ") + f"{o['url']}")
+            linie.append(f"{n}. {o['marza']:.1f}% · {o['nazwa'][:60]}\n   {o['cena']:.0f} zł ({o['cena']/o['g']:.0f} zł/g czystego) · {o['sklep']}\n   " + odkup_txt(o, "   ") + f"{o['url']}")
         if cid:
             try: tg("sendMessage", chat_id=cid, text="\n".join(linie), disable_web_page_preview="true")
             except Exception as e: print("telegram:", e, file=sys.stderr)
@@ -338,8 +338,8 @@ def main():
             url = (f"https://{zr['host']}/promocje/{t.get('titleSlug')}-{t['threadId']}" if zr["host"] == "www.pepper.pl"
                    else t.get("shareableLink") or f"https://{zr['host']}")
             if ZLOTO_RX.search(tytul) and not NIE_ZLOTO.search(tytul):
-                from zloto_parse import waga
-                w = waga(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
+                from zloto_parse import czyste
+                w = czyste(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
                 if w and 0.9 <= w <= 21 and c > 0:
                     pepper_zloto.append({"sklep": zr["nazwa"], "url": url, "nazwa": tytul, "g": w, "cena": c})
                 # każda promocja na złoto z portali: powiadomienie (z marżą, jeśli da się policzyć)
@@ -385,7 +385,7 @@ def main():
             m = 100 * (z["cena_pln"] / (z["g"] * spot_g) - 1)
             if m < -20:
                 print("pomijam nierealną marżę", m, t.get("title")); continue
-            linie.append(f"📈 marża ok. {m:.1f}% ponad spot ({z['g']:g} g, spot {spot_g:.2f} zł/g)")
+            linie.append(f"📈 marża ok. {m:.1f}% ponad spot ({z['g']:g} g czystego złota, spot {spot_g:.2f} zł/g)")
         linie.append(f"🏬 {sklep} · 🌡 {round(t.get('temperature') or 0)}°")
         if zr["kurs_pln"] != 1:
             linie.append("Uwaga: zagranica, sprawdź wysyłkę do PL i ewentualne cło/VAT.")

@@ -1,6 +1,6 @@
 """Złoto 1–20 g: marża ponad aktualną cenę spot z renomowanych sklepów i z Peppera."""
 import json, re, time, html as H, urllib.request
-from zloto_parse import produkty, waga
+from zloto_parse import produkty, waga, czyste
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
       "Accept-Language": "pl-PL,pl;q=0.9"}
@@ -43,7 +43,7 @@ def sklep_mennica_polska():
             if not p.get("is_in_stock"): continue
             nazwa = H.unescape(p["name"])
             if re.search(r"zestaw|srebr|platyn|pallad", nazwa, re.I): continue
-            w = waga(nazwa)
+            w = czyste(nazwa)
             if not w or w < 0.9 or w > 21: continue
             c = int(p["prices"]["price"]) / 10 ** p["prices"]["currency_minor_unit"]
             out[p["permalink"]] = (nazwa, w, c)
@@ -66,7 +66,7 @@ def sklep_tavex():
             if not linki or not tytuly: continue
             nazwa = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", tytuly[-1]))).strip()
             if re.search(r"srebr|platyn|pallad|zestaw", nazwa, re.I): continue
-            w = waga(nazwa)
+            w = czyste(nazwa)
             if not w or w < 0.9 or w > 21: continue
             try:
                 pl = json.loads(H.unescape(m.group(1)))
@@ -100,7 +100,7 @@ def sklep_olx():
             if not a.get("isBusiness") or not a.get("price"): continue
             if not re.search(r"zło|zlot|gold|krugerrand", t, re.I): continue
             if re.search(r"skup|srebr|pozłac|złocon|biżuter|bizuter|pierścion|łańcusz|kolczyk|replika|kopia|medal", t, re.I): continue
-            w = waga(t)
+            w = czyste(t)
             c = ((a["price"].get("regularPrice") or {}).get("value"))
             if not w or w < 0.9 or w > 21 or not c: continue
             firma = (a.get("user") or {}).get("company_name") or (a.get("user") or {}).get("name") or "firma"
@@ -131,7 +131,7 @@ def sklep_allegro():
             if not (sel.get("company") and sel.get("superSeller")): continue
             if not re.search(r"zło|zlot|gold|krugerrand", t, re.I): continue
             if re.search(r"srebr|pozłac|złocon|platerow|biżuter|bizuter|pierścion|łańcusz|kolczyk|replik|kopia|medal|kolorowan", t, re.I): continue
-            w = waga(t)
+            w = czyste(t)
             try: c = float(o["sellingMode"]["price"]["amount"])
             except Exception: continue
             if not w or w < 0.9 or w > 21: continue
