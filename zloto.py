@@ -148,8 +148,10 @@ def oferty():
         except Exception as e:
             print(nazwa, "błąd", e); p = {}
         print(f"{nazwa}: produktów złota 1–20 g: {len(p)}")
+        from zloto_parse import inwestycyjne
         for url, v in p.items():
             t, w, c = v[:3]
+            if not inwestycyjne(t): continue
             wszystkie.append({"sklep": nazwa, "url": url, "nazwa": t, "g": w, "cena": c, "odkup": v[3] if len(v) > 3 else None})
     return wszystkie
 

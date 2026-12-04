@@ -54,10 +54,16 @@ def czyste(t):
     • uncje przy monetach i sztabkach bulionowych oznaczają czystą zawartość,
     • gramy liczymy razy próbę; sztabka bez podanej próby = 999,9 (standard LBMA),
     • moneta podana w gramach bez próby = nieznane (np. kolekcjonerskie NBP mają 900)."""
+    low = t.lower()
+    for rx, fine, _ in MONETY:
+        if re.search(rx, low) and not re.search(r"\d+\s*x\s*\d", low):
+            return fine
     w = waga(t)
     if not w:
         return None
-    low = t.lower()
+    m = re.search(r"(\d+)\s*x\s*\d", low)
+    if m:
+        w *= int(m.group(1))
     oz = bool(re.search(r"(1/\d+|\d+(?:[.,]\d+)?)\s*(oz|uncj|uncji|uncja|ounce|unze)", low))
     p = proba(t)
     if oz and not re.search(r"\d+(?:[.,]\d+)?\s*(g|gr|gram)\b", low):
@@ -67,3 +73,41 @@ def czyste(t):
     if re.search(r"sztab|bar\b|barren|certicard|minted|odlew", low) and not re.search(r"monet|coin|münze", low):
         return round(w * 0.9999, 3)
     return None
+
+# Klasyczne monety bulionowe: (wzorzec nazwy, gramy czystego złota, odkup jako ułamek wartości czystego złota).
+# Odkup zmierzony w skupie Tavex 2026-12-04 (cena skupu / (czyste g × spot)); sztabki 999,9 ≈ 1,00.
+MONETY = [
+    (r"krugerrand.*1\s*oz|krugerrand.*1\s*uncj", 31.103, 0.99),
+    (r"suweren|sovereign", 7.322, 1.0),
+    (r"20\s*frank|napoleon|helvetia|marianna", 5.806, 0.98),
+    (r"20\s*marek|20\s*mark", 7.168, 0.97),
+    (r"10\s*marek|10\s*mark", 3.584, 0.99),
+    (r"4\s*dukat|czworak", 13.763, 0.98),
+    (r"dukat", 3.442, 0.99),
+    (r"10\s*gulden", 6.056, 1.0),
+    (r"10\s*kor[oó]n|10\s*kroner", 4.032, 0.99),
+    (r"10\s*rubli", 7.742, 1.0),
+    (r"5\s*rubli", 3.871, 1.0),
+]
+
+# Odkup dla pozostałych prób (ułamek wartości czystego złota). Wysokie próby bulionowe ≈ pełna wartość;
+# niższe próby (monety kolekcjonerskie 900, złoto jubilerskie 750/585/375/333) skupy płacą wyraźnie mniej.
+ODKUP_PROBA = [(0.995, 1.0), (0.98, 0.98), (0.9, 0.95), (0.75, 0.90), (0.58, 0.85), (0.0, 0.80)]
+
+def wsp_odkupu(t):
+    """Jaką część wartości czystego złota realnie odzyskasz przy sprzedaży do skupu."""
+    low = t.lower()
+    for rx, _, wsp in MONETY:
+        if re.search(rx, low): return wsp
+    p = proba(t)
+    if p is None:
+        return 1.0 if re.search(r"oz|uncj|sztab|bar\b", low) else 0.95
+    for prog, wsp in ODKUP_PROBA:
+        if p >= prog: return wsp
+    return 0.8
+
+# Tylko sztabki i monety. Biżuteria, ozdoby, obrazki, pocztówki, figurki itp. są odrzucane.
+INWEST = re.compile(r"sztab|monet|coin|münze|muenze|barren|\bbar\b|krugerrand|suweren|sovereign|dukat|frank|filharmonik|maple|liść klon|lisc klon|britannia|kangur|eagle|orzeł|orzel|bizon|buffalo|panda|lunar|kookaburra|koala|gulden|rubli|marek|\boz\b|uncj", re.I)
+OZDOBY = re.compile(r"biżuter|bizuter|jewel|schmuck|pierścion|pierscion|obrącz|obracz|kolczyk|naszyjnik|łańcusz|lancusz|bransolet|wisior|zawieszk|medalik|krzyżyk|broszk|spinki|zegar|watch|figurk|statuet|obraz|widok|pocztówk|pocztowk|grafik|plakat|ramk|dekorac|ozdob|płatk|platk|listk|płatek|kartk|banknot|replik|kopia|pozłac|pozlac|złocon|zlocon|platerow|gold plated|vergoldet|szkatuł|etui|kapsel|pudeł", re.I)
+def inwestycyjne(t):
+    return bool(INWEST.search(t)) and not OZDOBY.search(t)

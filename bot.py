@@ -190,7 +190,10 @@ def wyslij(stan, cid, tekst, klucz_id, tytul):
 
 # ---------- Złoto ----------
 def odkup_txt(o, wc=""):
-    if not o.get("odkup"): return ""
+    if not o.get("odkup"):
+        if o.get("wsp", 1) < 1:
+            return f"🔁 skup płaci za taką próbę ok. {100*o['wsp']:.0f}% wartości złota (marża to uwzględnia)\n{wc}"
+        return ""
     return f"🔁 odkup {o['odkup']:.0f} zł · koszt kupna i sprzedaży {100*(1-o['odkup']/o['cena']):.1f}%\n{wc}"
 
 def alert_spadku(stan, cid, spot):
@@ -237,8 +240,11 @@ def zloto(stan, cid, pepper_zloto):
     try: alert_spadku(stan, cid, spot)
     except Exception as e: print("spadek: błąd", e, file=sys.stderr)
     oferty = Z.oferty() + pepper_zloto
+    from zloto_parse import wsp_odkupu
     for o in oferty:
-        o["marza"] = 100 * (o["cena"] / (o["g"] * spot) - 1)
+        # marża liczona względem realnej wartości odsprzedaży (czyste złoto × spot × typowy odkup dla tej próby)
+        o["wsp"] = wsp_odkupu(o["nazwa"])
+        o["marza"] = 100 * (o["cena"] / (o["g"] * spot * o["wsp"]) - 1)
     oferty = [o for o in oferty if o["marza"] > -20]
     if os.environ.get("RAPORT_TERAZ") == "true":
         for o in sorted(oferty, key=lambda o: o["marza"])[:20]:
@@ -337,7 +343,8 @@ def main():
             tytul = t.get("title", "")
             url = (f"https://{zr['host']}/promocje/{t.get('titleSlug')}-{t['threadId']}" if zr["host"] == "www.pepper.pl"
                    else t.get("shareableLink") or f"https://{zr['host']}")
-            if ZLOTO_RX.search(tytul) and not NIE_ZLOTO.search(tytul):
+            from zloto_parse import inwestycyjne
+            if ZLOTO_RX.search(tytul) and not NIE_ZLOTO.search(tytul) and inwestycyjne(tytul):
                 from zloto_parse import czyste
                 w = czyste(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
                 if w and 0.9 <= w <= 21 and c > 0:
@@ -382,10 +389,13 @@ def main():
         linie = [f"🥇 Promocja na złoto ({zr['nazwa']})", t.get("title", ""),
                  f"💰 {cena:.2f} {zr['waluta']}" + (f" (≈{z['cena_pln']:.0f} zł)" if zr["kurs_pln"] != 1 else "") + (f" zamiast {stara:.2f} {zr['waluta']}" if stara else "")]
         if z["g"] and spot_g and z["cena_pln"]:
-            m = 100 * (z["cena_pln"] / (z["g"] * spot_g) - 1)
+            from zloto_parse import wsp_odkupu
+            wsp = wsp_odkupu(t.get("title", ""))
+            m = 100 * (z["cena_pln"] / (z["g"] * spot_g * wsp) - 1)
             if m < -20:
                 print("pomijam nierealną marżę", m, t.get("title")); continue
-            linie.append(f"📈 marża ok. {m:.1f}% ponad spot ({z['g']:g} g czystego złota, spot {spot_g:.2f} zł/g)")
+            linie.append(f"📈 marża ok. {m:.1f}% ponad spot ({z['g']:g} g czystego złota, spot {spot_g:.2f} zł/g"
+                         + (f", skup płaci ok. {100*wsp:.0f}% wartości złota przy tej próbie" if wsp < 1 else "") + ")")
         linie.append(f"🏬 {sklep} · 🌡 {round(t.get('temperature') or 0)}°")
         if zr["kurs_pln"] != 1:
             linie.append("Uwaga: zagranica, sprawdź wysyłkę do PL i ewentualne cło/VAT.")
