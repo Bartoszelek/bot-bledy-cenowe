@@ -12,3 +12,5 @@ jobs:
       - run: python narzedzia/sonda.py ${{ inputs.adresy }}
       - run: python narzedzia/olx_sonda.py
         continue-on-error: true
+      - run: python narzedzia/odkup_sonda.py
+        continue-on-error: true
