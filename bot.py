@@ -344,7 +344,7 @@ def main():
             url = (f"https://{zr['host']}/promocje/{t.get('titleSlug')}-{t['threadId']}" if zr["host"] == "www.pepper.pl"
                    else t.get("shareableLink") or f"https://{zr['host']}")
             from zloto_parse import inwestycyjne
-            if ZLOTO_RX.search(tytul) and not NIE_ZLOTO.search(tytul) and inwestycyjne(tytul):
+            if (ZLOTO_RX.search(tytul) or re.search(r"krugerrand|suweren|sovereign|napoleon ?d.or|goldvreneli", tytul, re.I)) and not NIE_ZLOTO.search(tytul) and inwestycyjne(tytul):
                 from zloto_parse import czyste
                 w = czyste(tytul); c = float(t.get("price") or 0) * zr["kurs_pln"]
                 if w and 0.9 <= w <= 21 and c > 0:

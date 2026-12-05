@@ -98,7 +98,7 @@ def sklep_olx():
         for a in ads:
             t = a.get("title") or ""
             if not a.get("isBusiness") or not a.get("price"): continue
-            if not re.search(r"zło|zlot|gold|krugerrand", t, re.I): continue
+            if not re.search(r"zło|zlot|gold|krugerrand|suweren|sovereign|napoleon", t, re.I): continue
             if re.search(r"skup|srebr|pozłac|złocon|biżuter|bizuter|pierścion|łańcusz|kolczyk|replika|kopia|medal", t, re.I): continue
             w = czyste(t)
             c = ((a["price"].get("regularPrice") or {}).get("value"))
@@ -129,7 +129,7 @@ def sklep_allegro():
             t = o.get("name") or ""
             sel = o.get("seller") or {}
             if not (sel.get("company") and sel.get("superSeller")): continue
-            if not re.search(r"zło|zlot|gold|krugerrand", t, re.I): continue
+            if not re.search(r"zło|zlot|gold|krugerrand|suweren|sovereign|napoleon", t, re.I): continue
             if re.search(r"srebr|pozłac|złocon|platerow|biżuter|bizuter|pierścion|łańcusz|kolczyk|replik|kopia|medal|kolorowan", t, re.I): continue
             w = czyste(t)
             try: c = float(o["sellingMode"]["price"]["amount"])

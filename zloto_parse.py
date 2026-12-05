@@ -22,7 +22,7 @@ def produkty(h, baza):
         txt = re.sub(r'\s+', ' ', txt).strip()
         if not txt or len(txt) > 200: continue
         low = txt.lower()
-        if not re.search(r'zło|zlot|gold|krugerrand|maple|filharmonik|bizon|buffalo|kangur|britannia|eagle|orzeł|orzel|lunar', low): continue
+        if not re.search(r'zło|zlot|gold|krugerrand|suweren|sovereign|napoleon|dukat|rubl|frank|gulden|maple|filharmonik|bizon|buffalo|kangur|britannia|eagle|orzeł|orzel|lunar', low): continue
         if re.search(r'srebr|silver|platyn|pallad|miedz|miedź|pozłac|pozlac|biżuter|bizuter|kolczyk|naszyjnik|zawieszk|łańcusz|pierścion|medalik|krzyżyk', low): continue
         w = czyste(txt)
         if not w or w < 0.9 or w > 21: continue
@@ -78,21 +78,25 @@ def czyste(t):
 # Odkup zmierzony w skupie Tavex 2026-12-04 (cena skupu / (czyste g × spot)); sztabki 999,9 ≈ 1,00.
 MONETY = [
     (r"krugerrand.*1\s*oz|krugerrand.*1\s*uncj", 31.103, 0.99),
+    (r"(1/2|pół|pol|half|polowa|połowa)\s*(suweren|sovereign)|(suweren|sovereign)\w*\s*1/2", 3.661, 1.0),
     (r"suweren|sovereign", 7.322, 1.0),
-    (r"20\s*frank|napoleon|helvetia|marianna", 5.806, 0.98),
+    (r"\b10\s*frank", 2.903, 0.98),
+    (r"\b20\s*frank|napoleon|helvetia|marianna", 5.806, 0.98),
     (r"20\s*marek|20\s*mark", 7.168, 0.97),
     (r"10\s*marek|10\s*mark", 3.584, 0.99),
     (r"4\s*dukat|czworak", 13.763, 0.98),
     (r"dukat", 3.442, 0.99),
     (r"10\s*gulden", 6.056, 1.0),
     (r"10\s*kor[oó]n|10\s*kroner", 4.032, 0.99),
-    (r"10\s*rubli", 7.742, 1.0),
-    (r"5\s*rubli", 3.871, 1.0),
+    (r"\b15\s*rubl", 11.613, 1.0),
+    (r"\b7[.,]5\s*rubl", 5.806, 1.0),
+    (r"\b10\s*rubl", 7.742, 1.0),
+    (r"\b5\s*rubl", 3.871, 1.0),
 ]
 
 # Odkup dla pozostałych prób (ułamek wartości czystego złota). Wysokie próby bulionowe ≈ pełna wartość;
 # niższe próby (monety kolekcjonerskie 900, złoto jubilerskie 750/585/375/333) skupy płacą wyraźnie mniej.
-ODKUP_PROBA = [(0.995, 1.0), (0.98, 0.98), (0.9, 0.95), (0.75, 0.90), (0.58, 0.85), (0.0, 0.80)]
+ODKUP_PROBA = [(0.995, 1.0), (0.98, 0.98), (0.9, 0.95), (0.58, 0.92), (0.0, 0.88)]  # 585/750: skup Mennicy Skarbowej 91,8% (5.12)
 
 def wsp_odkupu(t):
     """Jaką część wartości czystego złota realnie odzyskasz przy sprzedaży do skupu."""
