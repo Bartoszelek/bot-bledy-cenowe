@@ -912,6 +912,8 @@
 "www.hotukdeals.com:5056631",
 "www.hotukdeals.com:5056632",
 "www.hotukdeals.com:5056633",
+"www.hotukdeals.com:5056634",
+"www.hotukdeals.com:5056635",
 "www.mydealz.de:2835960",
 "www.mydealz.de:2836609",
 "www.mydealz.de:2836691",
@@ -1742,6 +1744,8 @@
 "www.mydealz.de:2889446",
 "www.mydealz.de:2889448",
 "www.mydealz.de:2889449",
+"www.mydealz.de:2889453",
+"www.mydealz.de:2889454",
 "www.pepper.pl:1406288",
 "www.pepper.pl:1407922",
 "www.pepper.pl:1407931",
@@ -2639,9 +2643,10 @@
 "www.pepper.pl:1409114",
 "www.pepper.pl:1409115",
 "www.pepper.pl:1409116",
-"www.pepper.pl:1409117"
+"www.pepper.pl:1409117",
+"www.pepper.pl:1409118"
 ],
-"ostatni_bieg": 1796443354,
+"ostatni_bieg": 1796446910,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -2683,7 +2688,7 @@
 }
 },
 "zloto_podsum": "2026-12-04 18",
-"raport_rynku": "2026-12-04 21",
+"raport_rynku": "2026-12-05 6",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -2736,6 +2741,11 @@
 "2026-12-04": {
 "au_g": 500.99835691827286,
 "ag_oz": 190.74319161749997,
+"usd": 4.1175
+},
+"2026-12-05": {
+"au_g": 502.404222080634,
+"ag_oz": 190.86053624999997,
 "usd": 4.1175
 }
 },
