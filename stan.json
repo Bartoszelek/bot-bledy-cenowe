@@ -1851,6 +1851,8 @@
 "www.hotukdeals.com:5057776",
 "www.hotukdeals.com:5057777",
 "www.hotukdeals.com:5057778",
+"www.hotukdeals.com:5057780",
+"www.hotukdeals.com:5057781",
 "www.mydealz.de:2664748",
 "www.mydealz.de:2674381",
 "www.mydealz.de:2744463",
@@ -3584,6 +3586,7 @@
 "www.mydealz.de:2890517",
 "www.mydealz.de:2890519",
 "www.mydealz.de:2890520",
+"www.mydealz.de:2890521",
 "www.mydealz.de:2890522",
 "www.mydealz.de:2890523",
 "www.mydealz.de:2890524",
@@ -3596,6 +3599,11 @@
 "www.mydealz.de:2890532",
 "www.mydealz.de:2890533",
 "www.mydealz.de:2890534",
+"www.mydealz.de:2890535",
+"www.mydealz.de:2890538",
+"www.mydealz.de:2890539",
+"www.mydealz.de:2890540",
+"www.mydealz.de:2890541",
 "www.pepper.pl:1395757",
 "www.pepper.pl:1405425",
 "www.pepper.pl:1405488",
@@ -5346,9 +5354,14 @@
 "www.pepper.pl:1410133",
 "www.pepper.pl:1410134",
 "www.pepper.pl:1410135",
-"www.pepper.pl:1410136"
+"www.pepper.pl:1410136",
+"www.pepper.pl:1410137",
+"www.pepper.pl:1410138",
+"www.pepper.pl:1410139",
+"www.pepper.pl:1410140",
+"www.pepper.pl:1410141"
 ],
-"ostatni_bieg": 1796616271,
+"ostatni_bieg": 1796619878,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -5394,7 +5407,7 @@
 }
 },
 "zloto_podsum": "2026-12-06 18",
-"raport_rynku": "2026-12-06 21",
+"raport_rynku": "2026-12-07 6",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -5460,8 +5473,9 @@
 "usd": 4.1175
 },
 "2026-12-07": {
-"au_g": 508.0767437748163,
-"ag_oz": 194.14013128280638
+"au_g": 498.5413652994839,
+"ag_oz": 188.6123771325,
+"usd": 4.1175
 }
 },
 "spadek_wyslane": {
