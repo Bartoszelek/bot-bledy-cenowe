@@ -1,17 +1,5 @@
 {
 "widziane": [
-"www.hotukdeals.com:5057022",
-"www.hotukdeals.com:5057024",
-"www.hotukdeals.com:5057025",
-"www.hotukdeals.com:5057026",
-"www.hotukdeals.com:5057027",
-"www.hotukdeals.com:5057028",
-"www.hotukdeals.com:5057029",
-"www.hotukdeals.com:5057030",
-"www.hotukdeals.com:5057031",
-"www.hotukdeals.com:5057032",
-"www.hotukdeals.com:5057033",
-"www.hotukdeals.com:5057034",
 "www.hotukdeals.com:5057035",
 "www.hotukdeals.com:5057036",
 "www.hotukdeals.com:5057037",
@@ -1324,6 +1312,12 @@
 "www.hotukdeals.com:5058810",
 "www.hotukdeals.com:5058811",
 "www.hotukdeals.com:5058812",
+"www.hotukdeals.com:5058813",
+"www.hotukdeals.com:5058814",
+"www.hotukdeals.com:5058815",
+"www.hotukdeals.com:5058816",
+"www.hotukdeals.com:5058817",
+"www.hotukdeals.com:5058818",
 "www.mydealz.de:2664748",
 "www.mydealz.de:2674381",
 "www.mydealz.de:2744463",
@@ -3616,6 +3610,11 @@
 "www.mydealz.de:2891231",
 "www.mydealz.de:2891232",
 "www.mydealz.de:2891233",
+"www.mydealz.de:2891234",
+"www.mydealz.de:2891235",
+"www.mydealz.de:2891237",
+"www.mydealz.de:2891238",
+"www.mydealz.de:2891239",
 "www.pepper.pl:1395757",
 "www.pepper.pl:1405425",
 "www.pepper.pl:1405488",
@@ -5999,9 +5998,10 @@
 "www.pepper.pl:1410871",
 "www.pepper.pl:1410873",
 "www.pepper.pl:1410875",
-"www.pepper.pl:1410877"
+"www.pepper.pl:1410877",
+"www.pepper.pl:1410880"
 ],
-"ostatni_bieg": 1796702670,
+"ostatni_bieg": 1796706252,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6029,6 +6029,10 @@
 "6": {
 "id": "https://www.pepper.pl/promocje/zlota-moneta-australijski-kangur-2026-14-uncji-czystego-zlota-w-cenie-spot-476-1409304",
 "podobne": "złota moneta australijski kangur"
+},
+"7": {
+"id": "https://www.mydealz.de/share-deal/2891239",
+"podobne": "siku 1926 geldtransporter rheinmetall"
 }
 },
 "tg_offset": 106836846,
@@ -6047,7 +6051,7 @@
 }
 },
 "zloto_podsum": "2026-12-07 18",
-"raport_rynku": "2026-12-07 21",
+"raport_rynku": "2026-12-08 6",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6118,13 +6122,14 @@
 "usd": 4.0919
 },
 "2026-12-08": {
-"au_g": 501.03689777677755,
-"ag_oz": 187.32717700500487
+"au_g": 497.5545734616715,
+"ag_oz": 187.0448368081,
+"usd": 4.0919
 }
 },
 "spadek_wyslane": {
 "tydzien_w": "2026-12-03",
 "dzien": "2026-12-04"
 },
-"nr_przycisku": 6
+"nr_przycisku": 7
 }
