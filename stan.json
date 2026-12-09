@@ -1,23 +1,5 @@
 {
 "widziane": [
-"www.hotukdeals.com:5059585",
-"www.hotukdeals.com:5059586",
-"www.hotukdeals.com:5059587",
-"www.hotukdeals.com:5059588",
-"www.hotukdeals.com:5059589",
-"www.hotukdeals.com:5059590",
-"www.hotukdeals.com:5059591",
-"www.hotukdeals.com:5059592",
-"www.hotukdeals.com:5059593",
-"www.hotukdeals.com:5059595",
-"www.hotukdeals.com:5059596",
-"www.hotukdeals.com:5059597",
-"www.hotukdeals.com:5059598",
-"www.hotukdeals.com:5059599",
-"www.hotukdeals.com:5059600",
-"www.hotukdeals.com:5059601",
-"www.hotukdeals.com:5059602",
-"www.hotukdeals.com:5059603",
 "www.hotukdeals.com:5059604",
 "www.hotukdeals.com:5059605",
 "www.hotukdeals.com:5059606",
@@ -180,6 +162,14 @@
 "www.hotukdeals.com:5059797",
 "www.hotukdeals.com:5059798",
 "www.hotukdeals.com:5059799",
+"www.hotukdeals.com:5059800",
+"www.hotukdeals.com:5059801",
+"www.hotukdeals.com:5059802",
+"www.hotukdeals.com:5059803",
+"www.hotukdeals.com:5059804",
+"www.hotukdeals.com:5059805",
+"www.hotukdeals.com:5059806",
+"www.hotukdeals.com:5059807",
 "www.mydealz.de:2664748",
 "www.mydealz.de:2674381",
 "www.mydealz.de:2692707",
@@ -339,6 +329,7 @@
 "www.mydealz.de:2873130",
 "www.mydealz.de:2873206",
 "www.mydealz.de:2873233",
+"www.mydealz.de:2873330",
 "www.mydealz.de:2873536",
 "www.mydealz.de:2873841",
 "www.mydealz.de:2874014",
@@ -2963,6 +2954,7 @@
 "www.mydealz.de:2891875",
 "www.mydealz.de:2891876",
 "www.mydealz.de:2891877",
+"www.mydealz.de:2891878",
 "www.mydealz.de:2891880",
 "www.mydealz.de:2891881",
 "www.mydealz.de:2891882",
@@ -2983,6 +2975,12 @@
 "www.mydealz.de:2891914",
 "www.mydealz.de:2891916",
 "www.mydealz.de:2891917",
+"www.mydealz.de:2891918",
+"www.mydealz.de:2891919",
+"www.mydealz.de:2891920",
+"www.mydealz.de:2891921",
+"www.mydealz.de:2891922",
+"www.mydealz.de:2891923",
 "www.pepper.pl:1395757",
 "www.pepper.pl:1405425",
 "www.pepper.pl:1405488",
@@ -5999,9 +5997,11 @@
 "www.pepper.pl:1411620",
 "www.pepper.pl:1411621",
 "www.pepper.pl:1411622",
-"www.pepper.pl:1411623"
+"www.pepper.pl:1411623",
+"www.pepper.pl:1411624",
+"www.pepper.pl:1411625"
 ],
-"ostatni_bieg": 1796789089,
+"ostatni_bieg": 1796792777,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6051,7 +6051,7 @@
 }
 },
 "zloto_podsum": "2026-12-08 18",
-"raport_rynku": "2026-12-08 21",
+"raport_rynku": "2026-12-09 6",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6127,8 +6127,9 @@
 "usd": 4.0913
 },
 "2026-12-09": {
-"au_g": 496.1622839873326,
-"ag_oz": 183.35160388145448
+"au_g": 497.50265100754905,
+"ag_oz": 186.06005419130003,
+"usd": 4.0913
 }
 },
 "spadek_wyslane": {
