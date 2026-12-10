@@ -1,20 +1,5 @@
 {
 "widziane": [
-"www.mydealz.de:2890749",
-"www.mydealz.de:2890750",
-"www.mydealz.de:2890751",
-"www.mydealz.de:2890752",
-"www.mydealz.de:2890753",
-"www.mydealz.de:2890754",
-"www.mydealz.de:2890755",
-"www.mydealz.de:2890756",
-"www.mydealz.de:2890757",
-"www.mydealz.de:2890758",
-"www.mydealz.de:2890759",
-"www.mydealz.de:2890760",
-"www.mydealz.de:2890761",
-"www.mydealz.de:2890762",
-"www.mydealz.de:2890763",
 "www.mydealz.de:2890764",
 "www.mydealz.de:2890765",
 "www.mydealz.de:2890766",
@@ -1755,6 +1740,14 @@
 "www.mydealz.de:2893167",
 "www.mydealz.de:2893168",
 "www.mydealz.de:2893169",
+"www.mydealz.de:2893170",
+"www.mydealz.de:2893171",
+"www.mydealz.de:2893173",
+"www.mydealz.de:2893174",
+"www.mydealz.de:2893175",
+"www.mydealz.de:2893176",
+"www.mydealz.de:2893177",
+"www.mydealz.de:2893179",
 "www.pepper.pl:1388578",
 "www.pepper.pl:1395757",
 "www.pepper.pl:1405425",
@@ -5988,20 +5981,27 @@
 "www.pepper.pl:1413081",
 "www.pepper.pl:1413082",
 "www.pepper.pl:1413083",
+"www.pepper.pl:1413084",
 "www.pepper.pl:1413085",
 "www.pepper.pl:1413087",
 "www.pepper.pl:1413088",
 "www.pepper.pl:1413089",
+"www.pepper.pl:1413090",
 "www.pepper.pl:1413091",
 "www.pepper.pl:1413092",
 "www.pepper.pl:1413093",
 "www.pepper.pl:1413094",
+"www.pepper.pl:1413095",
 "www.pepper.pl:1413096",
 "www.pepper.pl:1413097",
 "www.pepper.pl:1413098",
-"www.pepper.pl:1413099"
+"www.pepper.pl:1413099",
+"www.pepper.pl:1413100",
+"www.pepper.pl:1413103",
+"www.pepper.pl:1413104",
+"www.pepper.pl:1413106"
 ],
-"ostatni_bieg": 1796936857,
+"ostatni_bieg": 1796938049,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6054,8 +6054,8 @@
 "t": 1796410888.6332426
 }
 },
-"zloto_podsum": "2026-12-10 6",
-"raport_rynku": "2026-12-10 6",
+"zloto_podsum": "2026-12-10 22",
+"raport_rynku": "2026-12-10 22",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6136,8 +6136,8 @@
 "usd": 4.0958
 },
 "2026-12-10": {
-"au_g": 486.58045654786434,
-"ag_oz": 178.5500449035,
+"au_g": 485.5768778591476,
+"ag_oz": 178.183404057,
 "usd": 4.0965
 }
 },
@@ -6146,10 +6146,6 @@
 "dzien": "2026-12-04"
 },
 "nr_przycisku": 8,
-"kolejka": {
-"https://www.mydealz.de/share-deal/2893084": {
-"tekst": "🥇 Promocja na złoto (mydealz.de)\n[GMX WEB.Cent] 25 € Cashback (Premium) / 15 € (FreeMail), ~6,50 € Goldwert -> 2,90 € / 12,90 € eff. für MDM 9K Goldbarren \"Sternzeichen\"\n💰 27.90 € (≈120 zł)\n🏬 GMX · 🌡 12°\nUwaga: zagranica, sprawdź wysyłkę do PL i ewentualne cło/VAT.\nhttps://www.mydealz.de/share-deal/2893084",
-"t": 1796925332
-}
-}
+"kolejka": {},
+"kolejka_rynek": []
 }
