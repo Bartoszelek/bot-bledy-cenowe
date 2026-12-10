@@ -297,9 +297,10 @@ def raport_rynku(stan, cid):
     slot = max([g for g in sorted(rc.get("godziny", [6, 21])) if pl.tm_hour >= g], default=None)
     if os.environ.get("RAPORT_TERAZ") != "true":
         if slot is None or stan.get("raport_rynku") == f"{dzis} {slot}": return
-        stan["raport_rynku"] = f"{dzis} {slot}"
     import rynek
     tekst = rynek.raport(stan)
+    if os.environ.get("RAPORT_TERAZ") != "true":
+        stan["raport_rynku"] = f"{dzis} {slot}"
     if ZBIORCZE():
         import html
         czesci = [tekst]
@@ -314,13 +315,19 @@ def raport_rynku(stan, cid):
                           + "\n<i>Aby ukryć ofertę, odpisz: nie interesuje [nazwa]</i>")
         print("\n\n".join(czesci))
         if cid:
-            bufor = ""
+            wiad, bufor = [], ""
             for c in czesci:
-                if bufor and len(bufor) + len(c) > 3900:
-                    tg("sendMessage", chat_id=cid, text=bufor, parse_mode="HTML", disable_web_page_preview="true"); bufor = ""
-                bufor = (bufor + "\n\n" + c) if bufor else c[:3900]
-            if bufor:
-                tg("sendMessage", chat_id=cid, text=bufor, parse_mode="HTML", disable_web_page_preview="true")
+                if bufor and len(bufor) + len(c) > 3800:
+                    wiad.append(bufor); bufor = ""
+                bufor = (bufor + "\n\n" + c) if bufor else c[:3800]
+            if bufor: wiad.append(bufor)
+            for w in wiad:
+                try:
+                    tg("sendMessage", chat_id=cid, text=w, parse_mode="HTML", disable_web_page_preview="true")
+                except Exception as e:
+                    print("telegram HTML błąd:", e, getattr(e, "read", lambda: b"")()[:300], file=sys.stderr)
+                    zwykly = html.unescape(re.sub(r"<[^>]+>", "", w))
+                    tg("sendMessage", chat_id=cid, text=zwykly[:4000], disable_web_page_preview="true")
         stan["kolejka"], stan["kolejka_rynek"] = {}, []
         return
     print(tekst)
