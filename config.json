@@ -99,8 +99,8 @@
     "wlaczone": true,
     "max_marza_proc": 2.0,
     "zestawienie_godziny": [
-      8,
-      18
+      6,
+      22
     ],
     "top": 5
   },
@@ -109,7 +109,7 @@
     "wlaczony": true,
     "godziny": [
       6,
-      21
+      22
     ]
   },
   "spadek_alert": {
@@ -122,5 +122,6 @@
     "dzien_proc": 3.0,
     "tydzien_proc": 6.0
   },
-  "sprawdzaj_co_min": 120
+  "sprawdzaj_co_min": 120,
+  "tylko_zbiorcze": true
 }

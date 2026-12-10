@@ -173,8 +173,16 @@ def odbierz_odpowiedzi(stan, cid):
         except Exception: pass
     stan["ukryte_id"] = ids[-3000:]
 
+ZBIORCZE = lambda: CFG.get("tylko_zbiorcze", False)
+TOP5 = []
+
 def wyslij(stan, cid, tekst, klucz_id, tytul):
     print(tekst + "\n")
+    if ZBIORCZE():
+        # tryb zbiorczy: nic nie wysyłamy od razu, oferta czeka na wiadomość o 6:00 / 22:00
+        k = stan.setdefault("kolejka", {})
+        k[klucz_id] = {"tekst": tekst, "t": int(time.time())}
+        return
     if not cid: return
     mapa = stan.setdefault("przyciski", {})
     nr = str(stan.get("nr_przycisku", 0) + 1); stan["nr_przycisku"] = int(nr)
@@ -226,7 +234,9 @@ def alert_spadku(stan, cid, spot):
             else:
                 tekst = f"📈 Złoto rośnie: +{zm:.1f}% {opis}\nTeraz {spot:.2f} zł/g ({spot*31.1035:,.0f} zł/oz).".replace(",", " ")
             print(tekst)
-            if cid:
+            if ZBIORCZE():
+                stan.setdefault("kolejka_rynek", []).append(tekst)
+            elif cid:
                 try: tg("sendMessage", chat_id=cid, text=tekst)
                 except Exception as e: print("telegram:", e, file=sys.stderr)
 
@@ -266,13 +276,15 @@ def zloto(stan, cid, pepper_zloto):
     dzis = time.strftime("%Y-%m-%d", pl)
     godziny = sorted(zc.get("zestawienie_godziny", [8, 18]))
     slot = max([g for g in godziny if pl.tm_hour >= g], default=None)
-    if slot is not None and stan.get("zloto_podsum") != f"{dzis} {slot}" and oferty:
+    if ((slot is not None and stan.get("zloto_podsum") != f"{dzis} {slot}") or os.environ.get("RAPORT_TERAZ") == "true") and oferty:
         stan["zloto_podsum"] = f"{dzis} {slot}"
         top = [o for o in sorted(oferty, key=lambda o: o["marza"]) if not ukryte(stan, o["nazwa"], o["url"])][: zc.get("top", 5)]
         linie = [f"📊 Złoto 1–20 g, top {len(top)} najniższych marż\nspot {spot:.2f} zł/g ({time.strftime('%H:%M', pl)})"]
         for n, o in enumerate(top, 1):
             linie.append(f"{n}. {o['marza']:.1f}% · {o['nazwa'][:60]}\n   {o['cena']:.0f} zł ({o['cena']/o['g']:.0f} zł/g czystego) · {o['sklep']}\n   " + odkup_txt(o, "   ") + f"{o['url']}")
-        if cid:
+        if ZBIORCZE():
+            TOP5[:] = linie
+        elif cid:
             try: tg("sendMessage", chat_id=cid, text="\n".join(linie), disable_web_page_preview="true")
             except Exception as e: print("telegram:", e, file=sys.stderr)
         print("\n".join(linie))
@@ -288,6 +300,29 @@ def raport_rynku(stan, cid):
         stan["raport_rynku"] = f"{dzis} {slot}"
     import rynek
     tekst = rynek.raport(stan)
+    if ZBIORCZE():
+        import html
+        czesci = [tekst]
+        if stan.get("kolejka_rynek"):
+            czesci.append("<b>⚡ Ruchy ceny od ostatniej wiadomości</b>\n" + html.escape("\n".join(stan["kolejka_rynek"])))
+        if TOP5:
+            czesci.append("<b>🛒 Najlepsze opcje zakupu teraz</b>\n" + html.escape("\n".join(TOP5[1:]) or "brak ofert"))
+        kol = sorted(stan.get("kolejka", {}).values(), key=lambda v: v["t"])
+        if kol:
+            czesci.append(f"<b>🚨 Okazje złapane od ostatniej wiadomości ({len(kol)})</b>\n"
+                          + html.escape("\n\n".join(v["tekst"] for v in kol[-8:]))
+                          + "\n<i>Aby ukryć ofertę, odpisz: nie interesuje [nazwa]</i>")
+        print("\n\n".join(czesci))
+        if cid:
+            bufor = ""
+            for c in czesci:
+                if bufor and len(bufor) + len(c) > 3900:
+                    tg("sendMessage", chat_id=cid, text=bufor, parse_mode="HTML", disable_web_page_preview="true"); bufor = ""
+                bufor = (bufor + "\n\n" + c) if bufor else c[:3900]
+            if bufor:
+                tg("sendMessage", chat_id=cid, text=bufor, parse_mode="HTML", disable_web_page_preview="true")
+        stan["kolejka"], stan["kolejka_rynek"] = {}, []
+        return
     print(tekst)
     if cid:
         try: tg("sendMessage", chat_id=cid, text=tekst, parse_mode="HTML")
