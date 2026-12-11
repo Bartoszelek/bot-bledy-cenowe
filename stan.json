@@ -1,25 +1,5 @@
 {
 "widziane": [
-"www.mydealz.de:2890969",
-"www.mydealz.de:2890970",
-"www.mydealz.de:2890971",
-"www.mydealz.de:2890972",
-"www.mydealz.de:2890974",
-"www.mydealz.de:2890975",
-"www.mydealz.de:2890976",
-"www.mydealz.de:2890977",
-"www.mydealz.de:2890978",
-"www.mydealz.de:2890979",
-"www.mydealz.de:2890980",
-"www.mydealz.de:2890981",
-"www.mydealz.de:2890983",
-"www.mydealz.de:2890985",
-"www.mydealz.de:2890986",
-"www.mydealz.de:2890987",
-"www.mydealz.de:2890989",
-"www.mydealz.de:2890990",
-"www.mydealz.de:2890994",
-"www.mydealz.de:2890995",
 "www.mydealz.de:2890996",
 "www.mydealz.de:2890997",
 "www.mydealz.de:2890999",
@@ -1694,6 +1674,8 @@
 "www.mydealz.de:2893238",
 "www.mydealz.de:2893239",
 "www.mydealz.de:2893240",
+"www.mydealz.de:2893241",
+"www.mydealz.de:2893242",
 "www.mydealz.de:2893244",
 "www.mydealz.de:2893246",
 "www.mydealz.de:2893255",
@@ -1701,7 +1683,14 @@
 "www.mydealz.de:2893258",
 "www.mydealz.de:2893259",
 "www.mydealz.de:2893261",
+"www.mydealz.de:2893262",
 "www.mydealz.de:2893263",
+"www.mydealz.de:2893266",
+"www.mydealz.de:2893267",
+"www.mydealz.de:2893269",
+"www.mydealz.de:2893270",
+"www.mydealz.de:2893272",
+"www.mydealz.de:2893273",
 "www.pepper.pl:1388578",
 "www.pepper.pl:1395757",
 "www.pepper.pl:1405425",
@@ -5999,9 +5988,20 @@
 "www.pepper.pl:1413168",
 "www.pepper.pl:1413169",
 "www.pepper.pl:1413170",
-"www.pepper.pl:1413171"
+"www.pepper.pl:1413171",
+"www.pepper.pl:1413172",
+"www.pepper.pl:1413173",
+"www.pepper.pl:1413174",
+"www.pepper.pl:1413175",
+"www.pepper.pl:1413176",
+"www.pepper.pl:1413177",
+"www.pepper.pl:1413178",
+"www.pepper.pl:1413179",
+"www.pepper.pl:1413180",
+"www.pepper.pl:1413181",
+"www.pepper.pl:1413182"
 ],
-"ostatni_bieg": 1796959666,
+"ostatni_bieg": 1796965605,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6054,8 +6054,8 @@
 "t": 1796410888.6332426
 }
 },
-"zloto_podsum": "2026-12-10 22",
-"raport_rynku": "2026-12-10 22",
+"zloto_podsum": "2026-12-11 6",
+"raport_rynku": "2026-12-11 6",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6141,8 +6141,9 @@
 "usd": 4.0965
 },
 "2026-12-11": {
-"au_g": 485.6506084508551,
-"ag_oz": 175.94467812538147
+"au_g": 481.5479970099828,
+"ag_oz": 175.2626118465,
+"usd": 4.0965
 }
 },
 "spadek_wyslane": {
