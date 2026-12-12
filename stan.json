@@ -1,11 +1,5 @@
 {
 "widziane": [
-"www.mydealz.de:2892427",
-"www.mydealz.de:2892428",
-"www.mydealz.de:2892429",
-"www.mydealz.de:2892430",
-"www.mydealz.de:2892431",
-"www.mydealz.de:2892432",
 "www.mydealz.de:2892433",
 "www.mydealz.de:2892434",
 "www.mydealz.de:2892435",
@@ -1166,6 +1160,8 @@
 "www.mydealz.de:2893943",
 "www.mydealz.de:2893944",
 "www.mydealz.de:2893945",
+"www.mydealz.de:2893947",
+"www.mydealz.de:2893949",
 "www.pepper.pl:1388578",
 "www.pepper.pl:1395757",
 "www.pepper.pl:1405425",
@@ -5999,9 +5995,13 @@
 "www.pepper.pl:1413839",
 "www.pepper.pl:1413841",
 "www.pepper.pl:1413842",
-"www.pepper.pl:1413843"
+"www.pepper.pl:1413843",
+"www.pepper.pl:1413846",
+"www.pepper.pl:1413848",
+"www.pepper.pl:1413849",
+"www.pepper.pl:1413850"
 ],
-"ostatni_bieg": 1797044840,
+"ostatni_bieg": 1797052117,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6054,8 +6054,8 @@
 "t": 1796410888.6332426
 }
 },
-"zloto_podsum": "2026-12-11 22",
-"raport_rynku": "2026-12-11 22",
+"zloto_podsum": "2026-12-12 6",
+"raport_rynku": "2026-12-12 6",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6143,6 +6143,11 @@
 "2026-12-11": {
 "au_g": 494.47570361880497,
 "ag_oz": 180.4766103825,
+"usd": 4.1325
+},
+"2026-12-12": {
+"au_g": 495.7671267756041,
+"ag_oz": 181.5696525,
 "usd": 4.1325
 }
 },
