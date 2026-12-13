@@ -1,16 +1,5 @@
 {
 "widziane": [
-"www.mydealz.de:2893441",
-"www.mydealz.de:2893442",
-"www.mydealz.de:2893443",
-"www.mydealz.de:2893445",
-"www.mydealz.de:2893446",
-"www.mydealz.de:2893447",
-"www.mydealz.de:2893448",
-"www.mydealz.de:2893449",
-"www.mydealz.de:2893450",
-"www.mydealz.de:2893451",
-"www.mydealz.de:2893454",
 "www.mydealz.de:2893455",
 "www.mydealz.de:2893456",
 "www.mydealz.de:2893457",
@@ -746,6 +735,10 @@
 "www.mydealz.de:2894442",
 "www.mydealz.de:2894443",
 "www.mydealz.de:2894449",
+"www.mydealz.de:2894451",
+"www.mydealz.de:2894452",
+"www.mydealz.de:2894453",
+"www.mydealz.de:2894454",
 "www.pepper.pl:1388578",
 "www.pepper.pl:1395757",
 "www.pepper.pl:1404951",
@@ -5999,9 +5992,16 @@
 "www.pepper.pl:1414317",
 "www.pepper.pl:1414319",
 "www.pepper.pl:1414320",
-"www.pepper.pl:1414321"
+"www.pepper.pl:1414321",
+"www.pepper.pl:1414322",
+"www.pepper.pl:1414323",
+"www.pepper.pl:1414324",
+"www.pepper.pl:1414326",
+"www.pepper.pl:1414327",
+"www.pepper.pl:1414328",
+"www.pepper.pl:1414329"
 ],
-"ostatni_bieg": 1797131365,
+"ostatni_bieg": 1797138510,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6054,8 +6054,8 @@
 "t": 1796410888.6332426
 }
 },
-"zloto_podsum": "2026-12-12 22",
-"raport_rynku": "2026-12-12 22",
+"zloto_podsum": "2026-12-13 6",
+"raport_rynku": "2026-12-13 6",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6146,6 +6146,11 @@
 "usd": 4.1325
 },
 "2026-12-12": {
+"au_g": 495.7671267756041,
+"ag_oz": 181.1915328825,
+"usd": 4.1325
+},
+"2026-12-13": {
 "au_g": 495.7671267756041,
 "ag_oz": 181.1915328825,
 "usd": 4.1325
