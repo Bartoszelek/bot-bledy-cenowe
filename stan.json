@@ -1,7 +1,5 @@
 {
 "widziane": [
-"www.pepper.pl:1412119",
-"www.pepper.pl:1412120",
 "www.pepper.pl:1412121",
 "www.pepper.pl:1412122",
 "www.pepper.pl:1412123",
@@ -5999,9 +5997,11 @@
 "www.pepper.pl:1419350",
 "www.pepper.pl:1419351",
 "www.pepper.pl:1419352",
-"www.pepper.pl:1419353"
+"www.pepper.pl:1419353",
+"www.pepper.pl:1419354",
+"www.pepper.pl:1419355"
 ],
-"ostatni_bieg": 1797822422,
+"ostatni_bieg": 1797829588,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6054,8 +6054,8 @@
 "t": 1796410888.6332426
 }
 },
-"zloto_podsum": "2026-12-20 22",
-"raport_rynku": "2026-12-20 22",
+"zloto_podsum": "2026-12-21 6",
+"raport_rynku": "2026-12-21 6",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6191,8 +6191,9 @@
 "usd": 4.1458
 },
 "2026-12-21": {
-"au_g": 493.0147810513814,
-"ag_oz": 180.48740236740113
+"au_g": 488.5788705102641,
+"ag_oz": 179.7577463458,
+"usd": 4.1458
 }
 },
 "spadek_wyslane": {
@@ -6200,11 +6201,6 @@
 "dzien": "2026-12-04"
 },
 "nr_przycisku": 8,
-"kolejka": {
-"https://www.pepper.pl/promocje/zlota-moneta-100-koron-austro-wegry-franciszek-jozef-w-cenie-spot-042-3381-eur-ujemny-spread-1419349": {
-"tekst": "🥇 Promocja na złoto (Pepper.pl)\nZłota moneta 100 Koron Austro-Węgry Franciszek Józef w cenie SPOT +0,42% (3381 €) (ujemny spread)\n💰 14970.00 zł zamiast 15750.00 zł\n🏬 www.muenzen-engel.de · 🌡 23°\nhttps://www.pepper.pl/promocje/zlota-moneta-100-koron-austro-wegry-franciszek-jozef-w-cenie-spot-042-3381-eur-ujemny-spread-1419349",
-"t": 1797822313
-}
-},
+"kolejka": {},
 "kolejka_rynek": []
 }
