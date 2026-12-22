@@ -1,18 +1,5 @@
 {
 "widziane": [
-"www.pepper.pl:1412759",
-"www.pepper.pl:1412760",
-"www.pepper.pl:1412761",
-"www.pepper.pl:1412762",
-"www.pepper.pl:1412763",
-"www.pepper.pl:1412765",
-"www.pepper.pl:1412766",
-"www.pepper.pl:1412767",
-"www.pepper.pl:1412768",
-"www.pepper.pl:1412769",
-"www.pepper.pl:1412770",
-"www.pepper.pl:1412771",
-"www.pepper.pl:1412772",
 "www.pepper.pl:1412773",
 "www.pepper.pl:1412774",
 "www.pepper.pl:1412776",
@@ -5999,9 +5986,22 @@
 "www.pepper.pl:1420004",
 "www.pepper.pl:1420005",
 "www.pepper.pl:1420006",
-"www.pepper.pl:1420007"
+"www.pepper.pl:1420007",
+"www.pepper.pl:1420008",
+"www.pepper.pl:1420009",
+"www.pepper.pl:1420010",
+"www.pepper.pl:1420011",
+"www.pepper.pl:1420012",
+"www.pepper.pl:1420013",
+"www.pepper.pl:1420014",
+"www.pepper.pl:1420015",
+"www.pepper.pl:1420016",
+"www.pepper.pl:1420017",
+"www.pepper.pl:1420018",
+"www.pepper.pl:1420019",
+"www.pepper.pl:1420023"
 ],
-"ostatni_bieg": 1797894419,
+"ostatni_bieg": 1797901696,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6194,6 +6194,10 @@
 "au_g": 481.87879890224576,
 "ag_oz": 174.015779142,
 "usd": 4.142
+},
+"2026-12-22": {
+"au_g": 483.72049433368636,
+"ag_oz": 175.33086758422854
 }
 },
 "spadek_wyslane": {
