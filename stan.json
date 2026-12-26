@@ -1,11 +1,5 @@
 {
 "widziane": [
-"www.pepper.pl:1414765",
-"www.pepper.pl:1414769",
-"www.pepper.pl:1414771",
-"www.pepper.pl:1414772",
-"www.pepper.pl:1414773",
-"www.pepper.pl:1414774",
 "www.pepper.pl:1414775",
 "www.pepper.pl:1414776",
 "www.pepper.pl:1414777",
@@ -5982,7 +5976,9 @@
 "www.pepper.pl:1421890",
 "www.pepper.pl:1421891",
 "www.pepper.pl:1421892",
+"www.pepper.pl:1421894",
 "www.pepper.pl:1421895",
+"www.pepper.pl:1421896",
 "www.pepper.pl:1421897",
 "www.pepper.pl:1421898",
 "www.pepper.pl:1421899",
@@ -5999,9 +5995,13 @@
 "www.pepper.pl:1421910",
 "www.pepper.pl:1421911",
 "www.pepper.pl:1421912",
-"www.pepper.pl:1421913"
+"www.pepper.pl:1421913",
+"www.pepper.pl:1421914",
+"www.pepper.pl:1421916",
+"www.pepper.pl:1421917",
+"www.pepper.pl:1421918"
 ],
-"ostatni_bieg": 1798261477,
+"ostatni_bieg": 1798268613,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
