@@ -1,9 +1,5 @@
 {
 "widziane": [
-"www.pepper.pl:1415217",
-"www.pepper.pl:1415218",
-"www.pepper.pl:1415219",
-"www.pepper.pl:1415220",
 "www.pepper.pl:1415221",
 "www.pepper.pl:1415222",
 "www.pepper.pl:1415223",
@@ -5999,9 +5995,13 @@
 "www.pepper.pl:1422318",
 "www.pepper.pl:1422319",
 "www.pepper.pl:1422321",
-"www.pepper.pl:1422322"
+"www.pepper.pl:1422322",
+"www.pepper.pl:1422323",
+"www.pepper.pl:1422325",
+"www.pepper.pl:1422326",
+"www.pepper.pl:1422327"
 ],
-"ostatni_bieg": 1798333509,
+"ostatni_bieg": 1798340789,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
