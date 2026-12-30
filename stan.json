@@ -1,33 +1,5 @@
 {
 "widziane": [
-"www.pepper.pl:1417332",
-"www.pepper.pl:1417333",
-"www.pepper.pl:1417334",
-"www.pepper.pl:1417335",
-"www.pepper.pl:1417336",
-"www.pepper.pl:1417337",
-"www.pepper.pl:1417338",
-"www.pepper.pl:1417339",
-"www.pepper.pl:1417341",
-"www.pepper.pl:1417345",
-"www.pepper.pl:1417346",
-"www.pepper.pl:1417347",
-"www.pepper.pl:1417348",
-"www.pepper.pl:1417349",
-"www.pepper.pl:1417350",
-"www.pepper.pl:1417351",
-"www.pepper.pl:1417352",
-"www.pepper.pl:1417353",
-"www.pepper.pl:1417354",
-"www.pepper.pl:1417355",
-"www.pepper.pl:1417356",
-"www.pepper.pl:1417357",
-"www.pepper.pl:1417358",
-"www.pepper.pl:1417359",
-"www.pepper.pl:1417360",
-"www.pepper.pl:1417361",
-"www.pepper.pl:1417362",
-"www.pepper.pl:1417363",
 "www.pepper.pl:1417364",
 "www.pepper.pl:1417366",
 "www.pepper.pl:1417367",
@@ -5999,9 +5971,37 @@
 "www.pepper.pl:1424421",
 "www.pepper.pl:1424422",
 "www.pepper.pl:1424423",
-"www.pepper.pl:1424424"
+"www.pepper.pl:1424424",
+"www.pepper.pl:1424437",
+"www.pepper.pl:1424438",
+"www.pepper.pl:1424439",
+"www.pepper.pl:1424440",
+"www.pepper.pl:1424441",
+"www.pepper.pl:1424442",
+"www.pepper.pl:1424443",
+"www.pepper.pl:1424444",
+"www.pepper.pl:1424445",
+"www.pepper.pl:1424446",
+"www.pepper.pl:1424447",
+"www.pepper.pl:1424448",
+"www.pepper.pl:1424449",
+"www.pepper.pl:1424451",
+"www.pepper.pl:1424452",
+"www.pepper.pl:1424453",
+"www.pepper.pl:1424454",
+"www.pepper.pl:1424455",
+"www.pepper.pl:1424456",
+"www.pepper.pl:1424457",
+"www.pepper.pl:1424458",
+"www.pepper.pl:1424459",
+"www.pepper.pl:1424462",
+"www.pepper.pl:1424463",
+"www.pepper.pl:1424464",
+"www.pepper.pl:1424465",
+"www.pepper.pl:1424466",
+"www.pepper.pl:1424467"
 ],
-"ostatni_bieg": 1798657425,
+"ostatni_bieg": 1798664628,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6054,8 +6054,8 @@
 "t": 1796410888.6332426
 }
 },
-"zloto_podsum": "2026-12-30 6",
-"raport_rynku": "2026-12-30 6",
+"zloto_podsum": "2026-12-30 22",
+"raport_rynku": "2026-12-30 22",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6203,9 +6203,9 @@
 "usd": 4.1538
 },
 "2026-12-30": {
-"au_g": 474.9983541748035,
-"ag_oz": 171.03893739240002,
-"usd": 4.1538
+"au_g": 473.31606900368445,
+"ag_oz": 168.83974956420002,
+"usd": 4.1821
 }
 },
 "spadek_wyslane": {
@@ -6213,15 +6213,6 @@
 "dzien": "2026-12-04"
 },
 "nr_przycisku": 8,
-"kolejka": {
-"https://www.pepper.pl/promocje/australijski-kangur-14-uncji-zlota-2026-w-cenie-spot-386-24-karatowe-zlotoo-probie-9999-1424236": {
-"tekst": "🥇 Promocja na złoto (Pepper.pl)\nAustralijski Kangur 1/4 uncji złota 2026 w cenie SPOT +3,86% 24 karatowe złoto/o próbie 9999\n💰 3835.42 zł zamiast 4034.00 zł\n📈 marża ok. 4.1% ponad spot (7.776 g czystego złota, spot 474.01 zł/g)\n🏬 smoczamennica.pl · 🌡 20°\nhttps://www.pepper.pl/promocje/australijski-kangur-14-uncji-zlota-2026-w-cenie-spot-386-24-karatowe-zlotoo-probie-9999-1424236",
-"t": 1798635764
-},
-"https://www.pepper.pl/promocje/zlota-moneta-krugerrand-1-uncja-zlota-rozne-roczniki-1424193": {
-"tekst": "🥇 Promocja na złoto (Pepper.pl)\nZłota moneta Krugerrand 1 uncja Złota Różne roczniki\n💰 15071.52 zł\n📈 marża ok. 3.3% ponad spot (31.103 g czystego złota, spot 474.01 zł/g, skup płaci ok. 99% wartości złota przy tej próbie)\n🏬 Metal Market · 🌡 57°\nhttps://www.pepper.pl/promocje/zlota-moneta-krugerrand-1-uncja-zlota-rozne-roczniki-1424193",
-"t": 1798635764
-}
-},
+"kolejka": {},
 "kolejka_rynek": []
 }
