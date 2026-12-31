@@ -1,27 +1,5 @@
 {
 "widziane": [
-"www.pepper.pl:1417781",
-"www.pepper.pl:1417782",
-"www.pepper.pl:1417783",
-"www.pepper.pl:1417784",
-"www.pepper.pl:1417785",
-"www.pepper.pl:1417786",
-"www.pepper.pl:1417789",
-"www.pepper.pl:1417790",
-"www.pepper.pl:1417791",
-"www.pepper.pl:1417792",
-"www.pepper.pl:1417793",
-"www.pepper.pl:1417794",
-"www.pepper.pl:1417795",
-"www.pepper.pl:1417797",
-"www.pepper.pl:1417798",
-"www.pepper.pl:1417799",
-"www.pepper.pl:1417800",
-"www.pepper.pl:1417801",
-"www.pepper.pl:1417802",
-"www.pepper.pl:1417804",
-"www.pepper.pl:1417805",
-"www.pepper.pl:1417807",
 "www.pepper.pl:1417808",
 "www.pepper.pl:1417809",
 "www.pepper.pl:1417812",
@@ -5997,11 +5975,33 @@
 "www.pepper.pl:1424944",
 "www.pepper.pl:1424945",
 "www.pepper.pl:1424946",
+"www.pepper.pl:1424947",
 "www.pepper.pl:1424948",
 "www.pepper.pl:1424949",
-"www.pepper.pl:1424950"
+"www.pepper.pl:1424950",
+"www.pepper.pl:1424952",
+"www.pepper.pl:1424955",
+"www.pepper.pl:1424956",
+"www.pepper.pl:1424957",
+"www.pepper.pl:1424959",
+"www.pepper.pl:1424960",
+"www.pepper.pl:1424961",
+"www.pepper.pl:1424962",
+"www.pepper.pl:1424963",
+"www.pepper.pl:1424965",
+"www.pepper.pl:1424967",
+"www.pepper.pl:1424970",
+"www.pepper.pl:1424971",
+"www.pepper.pl:1424972",
+"www.pepper.pl:1424973",
+"www.pepper.pl:1424974",
+"www.pepper.pl:1424975",
+"www.pepper.pl:1424977",
+"www.pepper.pl:1424978",
+"www.pepper.pl:1424979",
+"www.pepper.pl:1424980"
 ],
-"ostatni_bieg": 1798743884,
+"ostatni_bieg": 1798751118,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6054,8 +6054,8 @@
 "t": 1796410888.6332426
 }
 },
-"zloto_podsum": "2026-12-31 6",
-"raport_rynku": "2026-12-31 6",
+"zloto_podsum": "2026-12-31 22",
+"raport_rynku": "2026-12-31 22",
 "rynek": {
 "2026-12-03": {
 "au_g": 496.233165779401,
@@ -6203,9 +6203,9 @@
 "usd": 4.1821
 },
 "2026-12-31": {
-"au_g": 481.1684089258379,
-"ag_oz": 176.0956763358,
-"usd": 4.1821
+"au_g": 480.92329590322635,
+"ag_oz": 176.48634361260002,
+"usd": 4.1874
 }
 },
 "spadek_wyslane": {
