@@ -1,9 +1,5 @@
 {
 "widziane": [
-"www.pepper.pl:1418300",
-"www.pepper.pl:1418301",
-"www.pepper.pl:1418302",
-"www.pepper.pl:1418303",
 "www.pepper.pl:1418304",
 "www.pepper.pl:1418305",
 "www.pepper.pl:1418306",
@@ -5999,9 +5995,13 @@
 "www.pepper.pl:1425480",
 "www.pepper.pl:1425481",
 "www.pepper.pl:1425482",
-"www.pepper.pl:1425483"
+"www.pepper.pl:1425483",
+"www.pepper.pl:1425485",
+"www.pepper.pl:1425486",
+"www.pepper.pl:1425487",
+"www.pepper.pl:1425488"
 ],
-"ostatni_bieg": 1798859161,
+"ostatni_bieg": 1798866387,
 "powitano": 1,
 "ukryte_slowa": [],
 "ukryte_id": [],
@@ -6054,14 +6054,9 @@
 "t": 1796410888.6332426
 }
 },
-"zloto_podsum": "2027-01-01 22",
-"raport_rynku": "2027-01-01 22",
+"zloto_podsum": "2027-01-02 6",
+"raport_rynku": "2027-01-02 6",
 "rynek": {
-"2026-12-03": {
-"au_g": 496.233165779401,
-"ag_oz": 190.0278733002,
-"usd": 4.1002
-},
 "2026-12-04": {
 "au_g": 500.99835691827286,
 "ag_oz": 190.74319161749997,
@@ -6203,6 +6198,11 @@
 "usd": 4.1874
 },
 "2027-01-01": {
+"au_g": 481.64892607179905,
+"ag_oz": 176.96580928740002,
+"usd": 4.1874
+},
+"2027-01-02": {
 "au_g": 481.64892607179905,
 "ag_oz": 176.96580928740002,
 "usd": 4.1874
